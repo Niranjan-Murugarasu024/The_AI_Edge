@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="The full report behind Issue #05: a dated OSWorld-Verified leaderboard view, an interactive five-workflow worksheet, a failure-rate calculator, a pilot safety checklist, vendor questions, a privacy map by modality, and an FAQ.">
+  <meta property="og:title" content="AI Has Beaten the Human Baseline at Using a Computer. Full Report — The AI Edge">
+  <meta property="og:description"
+    content="Interactive worksheet, failure-rate calculator, safety checklist, and the data behind the claim. Find which of your own workflows are worth piloting.">
+  <meta property="og:type" content="article">
+  <title>The AI Edge — Issue #05 · AI Has Beaten the Human Baseline at Using a Computer. (Full Report)</title>
+
+  <!-- FAVICON SUITE -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#F8F5F1;--ink:#1A1714;--ink2:#3D3731;--ink3:#5C554E;
+      --red:#B83200;--red-hover:#942800;--red-pale:#FBF0EB;--red-mid:#E8D4CB;
+      --gold:#A07828;--gold-pale:#FBF4E8;
+      --border:#DDD8D2;--dark:#1E0E06;
+      --serif:'Playfair Display',Georgia,serif;
+      --body:'Lora',Georgia,serif;
+      --mono:'Space Mono','Courier New',monospace;
+    }
+    html{background:#EDEAE5;font-size:18px;scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;min-height:100vh;-webkit-font-smoothing:antialiased;}
+    .page{max-width:760px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,0.08);}
+    a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-mid);transition:border-color .2s,color .2s;}
+    a:hover{color:var(--dark);border-bottom-color:var(--red);}
+    a:focus{outline:2px solid var(--red);outline-offset:2px;}
+    .ref-link{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);border-bottom:none;}
+    .ref-link:hover{text-decoration:underline;color:var(--dark);}
+    .kw{border-bottom:1px dotted var(--red-mid);}
+    .kw:hover{border-bottom:1px solid var(--red);}
+    sup a{border-bottom:none;font-family:var(--mono);font-size:12px;color:var(--red);font-weight:700;}
+
+    /* TOP STRIP - MATCHING ISSUE 04 */
+    .top-strip{background:var(--dark);color:#E2D7C5;padding:12px 32px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+    .top-strip a{color:#E8C88A;border-bottom:none;font-weight:700;}
+    .top-strip a:hover{color:#FFF;text-decoration:underline;}
+
+    /* MASTHEAD - MATCHING ISSUE 04 */
+    .masthead{padding:40px 52px 0;border-bottom:1px solid var(--border);text-align:center;}
+    .masthead-rule{height:3px;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);margin-bottom:28px;}
+    .masthead-name{font-family:var(--serif);font-size:clamp(42px,8vw,64px);font-weight:900;letter-spacing:-1px;color:var(--ink);line-height:1;}
+    .masthead-name a{color:var(--ink);border-bottom:none;}
+    .masthead-name a span{color:var(--red);}
+    .masthead-name a:hover{opacity:.85;}
+    .masthead-tagline{font-family:var(--mono);font-size:13.5px;letter-spacing:3px;color:var(--ink);text-transform:uppercase;margin-top:10px;margin-bottom:20px;font-weight:700;}
+    .masthead-meta{display:flex;justify-content:center;align-items:center;gap:20px;padding:14px 0;border-top:.5px solid var(--border);font-family:var(--mono);font-size:12.5px;color:var(--ink2);font-weight:700;letter-spacing:1px;text-transform:uppercase;flex-wrap:wrap;}
+    .dot{color:var(--red);}
+
+    /* ARTICLE HEADER - MATCHING ISSUE 04 */
+    .article-header{padding:48px 52px 0;}
+    .article-label{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+    .article-label::after{content:'';flex:1;height:1px;background:var(--red-mid);}
+    .article-title{font-family:var(--serif);font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.18;color:var(--ink);margin-bottom:12px;letter-spacing:-.5px;}
+    .article-title a{color:var(--ink);border-bottom:none;}
+    .article-title a:hover{color:var(--red);}
+    .article-sub-title{font-family:var(--serif);font-size:clamp(17px,2.5vw,21px);font-weight:400;font-style:italic;color:var(--ink);margin-bottom:20px;line-height:1.45;}
+    .article-subtitle{font-family:var(--body);font-size:17.5px;font-style:italic;color:var(--ink);line-height:1.75;border-left:3px solid var(--red);padding-left:18px;margin-bottom:24px;}
+    .article-byline{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);font-family:var(--mono);font-size:12.5px;color:var(--ink2);font-weight:700;letter-spacing:1px;text-transform:uppercase;flex-wrap:wrap;}
+    .byline-dot{color:var(--border);}
+    .read-time{color:var(--gold);}
+
+    /* JUMP NAV BAR */
+    .jump{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 52px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+    .jump span{color:var(--ink);font-weight:700;}
+    .jump a{border-bottom:none;color:var(--red);font-weight:700;padding:4px 9px;border-radius:3px;background:var(--red-pale);transition:all .2s;}
+    .jump a:hover{background:var(--red);color:#fff;}
+
+    /* BODY & HEADINGS */
+    .article-body{padding:40px 52px 52px;}
+    .article-body p{margin-bottom:1.25em;font-size:17.5px;color:var(--ink);line-height:1.85;}
+    .drop-cap::first-letter{font-family:var(--serif);font-size:4.5em;font-weight:900;float:left;line-height:.72;margin-right:9px;margin-top:7px;color:var(--red);}
+    .section-break{height:1px;background:var(--border);margin:44px 0 36px;}
+    .sh{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);line-height:1.3;margin:46px 0 16px;letter-spacing:.2px;}
+    .sh-tagged{display:flex;align-items:baseline;gap:12px;margin:46px 0 16px;}
+    .sh-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);letter-spacing:1px;flex-shrink:0;}
+    .sh-title{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);line-height:1.3;}
+
+    /* SCENE */
+    .article-body .scene{margin:12px 0 32px;background:var(--dark);padding:28px 30px;border-left:4px solid var(--red);}
+    .scene-label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin-bottom:14px;}
+    .article-body .scene p{font-family:var(--serif);font-size:20px;font-style:italic;font-weight:600;color:#F0E8DC;line-height:1.55;margin-bottom:.85em;}
+    .article-body .scene p.scene-end{font-family:var(--body);font-style:normal;font-weight:400;font-size:16.5px;color:#E2D7C5;margin-bottom:0;margin-top:1.2em;padding-top:1em;border-top:1px solid #3A2518;}
+
+    /* THRESHOLD BOX */
+    .threshold-box{margin:32px 0;background:var(--dark);padding:28px 30px;position:relative;overflow:hidden;border-left:4px solid var(--red);}
+    .threshold-box::before{content:'75%';position:absolute;top:-8px;right:18px;font-size:90px;color:rgba(184,50,0,.15);font-family:var(--serif);font-weight:900;line-height:1;}
+    .threshold-label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin-bottom:14px;}
+    .threshold-box p{font-family:var(--serif);font-size:18px;font-style:italic;font-weight:500;color:#F0E8DC;line-height:1.65;margin-bottom:.9em;}
+    .threshold-box p:last-child{margin-bottom:0;}
+
+    /* BENCHMARK COMPARE */
+    .bench-compare{margin:30px 0;border:1px solid var(--border);background:#fff;}
+    .bench-header{background:var(--dark);color:#F0E8DC;padding:12px 20px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+    .bench-body{display:grid;grid-template-columns:1fr 1px 1fr;}
+    .bench-half{padding:22px 24px;text-align:center;}
+    .bench-divider{background:var(--border);}
+    .bench-pct{font-family:var(--serif);font-size:52px;font-weight:900;line-height:1;margin-bottom:8px;}
+    .bench-lbl{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);letter-spacing:1px;text-transform:uppercase;line-height:1.5;}
+    .bench-note{font-size:14.5px;color:var(--ink2);font-style:italic;margin-top:6px;}
+
+    /* UPDATE & LEADERBOARD */
+    .upd{margin:30px 0;border:1px solid #D4B87A;border-left:4px solid var(--gold);background:var(--gold-pale);padding:22px 24px;}
+    .upd-label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+    .article-body .upd p{font-size:16px;color:var(--ink);line-height:1.75;}
+    .lb{background:#fff;border:1px solid var(--border);padding:16px 20px;margin-top:10px;}
+    .lb-head{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--ink2);text-transform:uppercase;margin-bottom:12px;}
+    .lb-row{display:grid;grid-template-columns:220px 1fr 60px;gap:12px;align-items:center;padding:6px 0;font-size:14px;color:var(--ink);}
+    .lb-name b{color:var(--ink);font-weight:700;}
+    .lb-track{position:relative;height:14px;background:#F1ECE5;border-radius:3px;}
+    .lb-track::after{content:'';position:absolute;left:72.4%;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.55;}
+    .lb-bar{height:100%;border-radius:3px;}
+    .lb-bar.hi{background:linear-gradient(90deg,#E8962E,#B83200);}
+    .lb-bar.lo{background:#B9B0A4;}
+    .lb-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);text-align:right;}
+    .lb-note{font-size:13.5px;color:var(--ink2);margin-top:12px;line-height:1.6;font-style:italic;}
+
+    /* TLDR */
+    .tldr{margin:30px 0;border:1px solid var(--border);border-top:3px solid var(--gold);background:#fff;padding:22px 26px;}
+    .tldr-label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
+    .tldr-row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 0;border-bottom:.5px solid var(--border);font-size:15.5px;color:var(--ink);line-height:1.65;}
+    .tldr-row:last-child{border-bottom:none;}
+    .tldr-k{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--red);text-transform:uppercase;padding-top:2px;}
+
+    /* DATA ROW */
+    .data-row{margin:30px 0;background:var(--gold-pale);border:1px solid #D4B87A;border-left:4px solid var(--gold);padding:24px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;}
+    .data-stat{text-align:center;}
+    .data-num{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;}
+    .data-lbl{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:1px;text-transform:uppercase;line-height:1.5;}
+
+    /* LATENCY BOX */
+    .latency-box{margin:30px 0;border:1px solid var(--border);border-left:4px solid var(--red);background:var(--red-pale);padding:24px 28px;}
+    .latency-title{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+    .latency-num{font-family:var(--serif);font-size:52px;font-weight:900;color:var(--red);line-height:1;margin-bottom:8px;}
+    .latency-box p{font-size:16px;color:var(--ink);line-height:1.75;margin-bottom:.85em;}
+    .latency-box p:last-child{margin-bottom:0;}
+
+    /* INDUSTRY CARDS */
+    .industry-card{margin:24px 0;padding:22px 26px;border:1px solid var(--border);border-top:3px solid var(--red);background:#fff;}
+    .industry-label{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+    .industry-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 10px;background:var(--red-pale);color:var(--red);border:.5px solid var(--red-mid);letter-spacing:1px;text-transform:uppercase;}
+    .industry-name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);}
+    .industry-card p{font-size:15.5px!important;color:var(--ink)!important;line-height:1.7!important;margin-bottom:.8em!important;}
+    .industry-card p::first-letter{all:unset;}
+    .industry-card p:last-child{margin-bottom:0!important;}
+
+    /* PULL QUOTE */
+    .pull-quote{margin:34px -8px;padding:24px 30px;border-left:4px solid var(--red);background:var(--red-pale);}
+    .pull-quote p{font-family:var(--serif);font-size:22px;font-style:italic;font-weight:600;color:var(--dark);line-height:1.5;margin:0!important;}
+    .pull-quote p::first-letter{all:unset;}
+    .pull-quote cite{display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-top:12px;}
+
+    /* AUDIT (FIVE-WORKFLOW TEST) */
+    .audit{margin:32px 0;border:2px solid var(--red);background:#fff;}
+    .audit-head{background:var(--red);color:#fff;padding:13px 24px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+    .audit-save{background:#fff;color:var(--red);padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:1px;border-radius:2px;}
+    .audit-body{padding:10px 24px 16px;}
+    .audit-step{display:flex;gap:18px;padding:16px 0;border-bottom:.5px solid var(--border);}
+    .audit-step:last-child{border-bottom:none;}
+    .audit-n{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--red);line-height:1;min-width:26px;}
+    .audit-text{font-size:15.5px;color:var(--ink);line-height:1.7;flex:1;}
+    .audit-text strong{font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--dark);display:block;margin-bottom:4px;}
+    .audit-grid{display:grid;grid-template-columns:160px 1fr;gap:8px 16px;margin-top:12px;font-size:14.5px;}
+    .audit-grid span:nth-child(odd){font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--red);text-transform:uppercase;padding-top:2px;}
+
+    /* TOOL (INTERACTIVE WORKSHEET & CALCULATOR) */
+    .tool{margin:30px 0;border:2px solid var(--ink);background:#fff;}
+    .tool-head{background:var(--ink);color:#F0E8DC;padding:12px 20px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .tool-tag{color:#E2D7C5;font-size:11px;font-weight:600;letter-spacing:0.8px;}
+    .tool-body{padding:20px 22px;}
+    .tool-help{font-size:15.5px!important;color:var(--ink)!important;line-height:1.7!important;}
+    .ws-cols,.ws-row{display:grid;grid-template-columns:1.5fr 2.4fr 48px 85px;gap:10px;align-items:center;padding:9px 0;border-bottom:.5px solid var(--border);}
+    .ws-cols{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2);}
+    .ws-sel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+    .ws-cols .ws-sel span{font-size:10px;font-weight:700;text-align:center;line-height:1.3;}
+    .ws-name{font-family:var(--body);font-size:15px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;width:100%;background:var(--bg);color:var(--ink);}
+    .ws-sel select{font-family:var(--mono);font-size:14px;font-weight:700;padding:7px 2px;border:1px solid var(--border);border-radius:4px;background:var(--bg);width:100%;color:var(--ink);}
+    .ws-total{font-family:var(--serif);font-size:24px;font-weight:700;text-align:center;color:var(--ink);}
+    .ws-flag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2);text-align:center;}
+    .ws-row.ok .ws-flag{color:#1F7A4D;font-weight:700;}
+    .ws-row.top{background:var(--red-pale);}
+    .ws-result{margin-top:14px;padding:14px 18px;background:var(--red-pale);border-left:3px solid var(--red);font-size:16px;font-weight:600;color:var(--ink);line-height:1.65;}
+    .tool-btn{margin-top:14px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--red);color:#fff;border:none;padding:10px 18px;border-radius:3px;cursor:pointer;transition:background .2s;}
+    .tool-btn:hover{background:var(--red-hover);}
+
+    /* FAILURE RATE CALCULATOR */
+    .fr-in{display:flex;gap:18px;flex-wrap:wrap;}
+    .fr-in label{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--ink2);display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px;text-transform:uppercase;}
+    .fr-in input{font-family:var(--serif);font-size:22px;font-weight:700;padding:10px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--ink);}
+
+    /* CHECKLIST */
+    .chk-box{border:1px solid var(--border);background:#fff;padding:10px 20px;margin:20px 0;}
+    .chk{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid var(--border);font-size:15.5px;color:var(--ink);line-height:1.65;cursor:pointer;}
+    .chk:last-child{border-bottom:none;}
+    .chk input{margin-top:4px;accent-color:var(--red);width:18px;height:18px;flex-shrink:0;}
+    .chk b{color:var(--dark);font-weight:700;}
+
+    /* VENDOR QUESTIONS */
+    .vq{margin:20px 0 20px 24px;font-size:16.5px;color:var(--ink);line-height:1.75;}
+    .vq li{margin-bottom:10px;padding-left:4px;}
+
+    /* PRIVACY MATRIX */
+    .mx{border:1px solid var(--border);background:#fff;margin:20px 0;}
+    .mx-row{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:14px 20px;border-bottom:.5px solid var(--border);font-size:15.5px;color:var(--ink);line-height:1.65;}
+    .mx-row:last-child{border-bottom:none;}
+    .mx-k{font-family:var(--serif);font-weight:700;color:var(--dark);font-size:16.5px;}
+
+    /* FAQ */
+    .qa{margin:0 0 16px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--red);}
+    .q{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+    .a{font-size:15.5px;color:var(--ink);line-height:1.7;}
+
+    /* ACTION BOX */
+    .action-box{margin:28px 0;border:1px solid var(--border);background:#fff;}
+    .action-header{background:var(--dark);color:#F0E8DC;padding:12px 20px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+    .action-body{padding:16px 20px;}
+    .action-row{display:flex;gap:16px;padding:12px 0;border-bottom:.5px solid var(--border);align-items:flex-start;}
+    .action-row:last-child{border-bottom:none;}
+    .action-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 10px;background:var(--red-pale);color:var(--red);border:.5px solid var(--red-mid);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+    .action-desc{font-family:var(--body);font-size:15.5px;color:var(--ink);line-height:1.65;}
+
+    /* INSIGHT BOX */
+    .insight-box{margin:28px 0;border:1px solid var(--border);background:#fff;padding:24px 26px;}
+    .insight-label{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:12px;}
+    .insight-box p{font-size:16px!important;color:var(--ink)!important;line-height:1.75!important;margin-bottom:.85em!important;}
+    .insight-box p:last-child{margin-bottom:0!important;}
+
+    /* PREDICTION */
+    .prediction{margin:36px 0;background:var(--dark);padding:32px 30px;position:relative;overflow:hidden;}
+    .prediction::before{content:'❝';position:absolute;top:-10px;right:18px;font-size:100px;color:rgba(184,50,0,.18);font-family:var(--serif);line-height:1;}
+    .prediction-label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin-bottom:14px;}
+    .prediction p{font-family:var(--serif);font-size:21px;font-style:italic;font-weight:600;color:#F0E8DC;line-height:1.55;margin:0!important;}
+    .prediction p::first-letter{all:unset;}
+
+    /* TAKEAWAYS */
+    .takeaways{margin:42px 0;border:1px solid var(--red-mid);}
+    .tk-header{background:var(--red);color:#fff;padding:13px 24px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+    .tk-body{padding:22px 24px;background:var(--red-pale);}
+    .tk-item{display:flex;gap:16px;margin-bottom:18px;align-items:flex-start;}
+    .tk-item:last-child{margin-bottom:0;}
+    .tk-num{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--red);line-height:1;flex-shrink:0;min-width:18px;}
+    .tk-text{font-size:15.5px;color:var(--ink2);line-height:1.65;}
+    .tk-text strong{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--dark);display:block;margin-bottom:4px;}
+
+    /* DIVIDER */
+    .divider{display:flex;align-items:center;gap:14px;margin:32px 0;}
+    .divider-line{flex:1;height:.5px;background:var(--border);}
+    .divider-ornament{font-family:var(--serif);font-size:18px;color:var(--red);opacity:.7;}
+
+    /* NEXT ISSUE / PREV ISSUE / REFS / FOOTER */
+    .prev-issue{margin:28px 0 0;padding:20px 24px;border:1px solid var(--border);border-left:4px solid var(--red);background:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+    .prev-label{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+    .prev-title{font-family:var(--serif);font-size:18px;font-weight:700;}
+    .prev-link{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;border-bottom:none;}
+    .prev-link:hover{text-decoration:underline;}
+
+    .next-issue{margin:32px 0 0;background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);padding:26px 28px;}
+    .next-label{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+    .next-title{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+    .next-desc{font-size:15.5px;color:var(--ink2);line-height:1.7;}
+
+    .references{margin:44px 0 0;padding-top:30px;border-top:2px solid var(--border);}
+    .ref-section-title{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .ref-section-title::after{content:'';flex:1;height:1px;background:var(--red-mid);}
+    .ref-list{list-style:none;counter-reset:ref-counter;}
+    .ref-list li{counter-increment:ref-counter;display:flex;gap:14px;margin-bottom:14px;font-size:15px;color:var(--ink);line-height:1.65;}
+    .ref-list li::before{content:counter(ref-counter);font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);padding-top:1px;flex-shrink:0;min-width:16px;}
+
+    .footer{padding:30px 52px;border-top:1px solid var(--border);background:var(--dark);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+    .footer-brand{font-family:var(--serif);font-size:20px;font-weight:700;color:#F0E8DC;}
+    .footer-brand a{color:#F0E8DC;border-bottom:none;}
+    .footer-brand a:hover{color:var(--red);}
+    .footer-brand span{color:var(--red);}
+    .footer-info{font-family:var(--mono);font-size:12px;font-weight:600;color:#C8B89A;letter-spacing:0.8px;text-align:right;line-height:1.8;}
+
+    /* RESPONSIVE BREAKPOINT - EXACTLY MATCHING ISSUE 04 */
+    @media(max-width:620px){
+      .masthead,.article-header,.article-body{padding-left:16px;padding-right:16px;}
+      .masthead{padding-top:28px;}
+      .masthead-name{font-size:clamp(34px,8vw,48px);}
+      .masthead-tagline{font-size:12px;letter-spacing:2px;}
+      .masthead-meta{font-size:11.5px;gap:8px 12px;padding:12px 0;}
+      .article-header{padding-top:26px;}
+      .article-label{font-size:11.5px;letter-spacing:1.5px;}
+      .article-title{font-size:clamp(24px,6.5vw,32px);line-height:1.22;}
+      .article-sub-title{font-size:17px;margin-bottom:14px;}
+      .article-subtitle{font-size:16px;padding-left:12px;line-height:1.65;}
+      .article-byline{font-size:11.5px;gap:8px 10px;padding:12px 0;}
+      .article-body{padding:26px 16px 40px;}
+      .article-body p{font-size:16.5px;line-height:1.8;}
+      .drop-cap::first-letter{font-size:3.6em;margin-right:6px;line-height:0.8;}
+      .sh,.sh-title{font-size:21px;}
+      .pull-quote{margin:24px 0;padding:20px 16px;}
+      .pull-quote p{font-size:19px;}
+      .article-body .scene{padding:20px 16px;}
+      .article-body .scene p{font-size:17px;}
+      .threshold-box{padding:20px 16px;}
+      .threshold-box p{font-size:16px;}
+      .bench-body{grid-template-columns:1fr;}
+      .bench-divider{display:none;}
+      .bench-half:first-child{border-bottom:1px solid var(--border);}
+      .tldr-row{grid-template-columns:1fr;gap:2px;}
+      .audit-grid{grid-template-columns:1fr;gap:2px 0;}
+      .audit-grid span:nth-child(even){margin-bottom:8px;}
+      .jump{padding:10px 16px;gap:6px 10px;font-size:11px;}
+      .lb-row{grid-template-columns:1fr 50px;}
+      .lb-name{grid-column:1/-1;}
+      .ws-cols{display:none;}
+      .ws-row{grid-template-columns:1fr 1fr;}
+      .ws-name{grid-column:1/-1;}
+      .ws-sel{grid-column:1/-1;}
+      .mx-row{grid-template-columns:1fr;gap:4px;}
+      .footer{padding:24px 16px;flex-direction:column;text-align:center;gap:12px;}
+      .footer-info{text-align:center;}
+      .top-strip{padding:10px 16px;font-size:12px;flex-direction:row;justify-content:space-between;}
+      .strip-hide-mobile{display:none;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="top-strip">
+      <span><a href="index.html">← Back to Home</a></span>
+      <span class="strip-hide-mobile">Monthly · AI Technology · Est. 2026</span>
+      <span>Issue No. 05</span>
+    </div>
+
+    <div class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-name"><a href="index.html">The <span>AI</span> Edge</a></div>
+      <div class="masthead-tagline">Where AI Strategy Meets the Future</div>
+      <div class="masthead-meta">
+        <span>Issue No. 05</span><span class="dot">◆</span>
+        <span>November 2026</span><span class="dot">◆</span>
+        <span>AI Technology</span><span class="dot">◆</span>
+        <span>Monthly</span>
+      </div>
+    </div>
+
+    <div class="article-header">
+      <div class="article-label">Feature Article — Issue 05</div>
+      <h1 class="article-title">
+        <a href="the_ai_edge_issue05.html">AI Has Beaten the Human Baseline at Using a Computer.</a>
+      </h1>
+      <div class="article-sub-title">The full report: the data, the limits, and the tools to test it on your own work.
+      </div>
+      <p class="article-subtitle">This is the deep dive behind the LinkedIn post and the newsletter edition. It adds a
+        dated leaderboard view, an interactive five-workflow worksheet, a failure-rate calculator, a pilot safety
+        checklist, vendor questions, and a privacy map by modality.</p>
+      <div class="article-byline">
+        <span>The AI Edge Editorial</span><span class="byline-dot">·</span>
+        <span>November 2026</span><span class="byline-dot">·</span>
+        <span class="read-time">⏱ 15 min read</span><span class="byline-dot">·</span>
+        <span>~3,600 words + tools</span>
+      </div>
+    </div>
+
+    <div class="jump"><span>Jump to</span><a href="#update">Leaderboard</a><a href="#test">Worksheet</a><a
+        href="#measure">Failure rate</a><a href="#safety">Safety</a><a href="#vendor">Vendor questions</a><a
+        href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+
+    <div class="article-body">
+
+      <div class="scene">
+        <div class="scene-label">◆ A typical Monday</div>
+        <p>Somewhere in your company, a person is re-keying an invoice into a supplier portal.</p>
+        <p>Another is copying figures from an emailed PDF into a spreadsheet.</p>
+        <p>A third is checking the same vendor website for the fourth time today.</p>
+        <p class="scene-end">None of it is hard. All of it needs a person at a screen, often because the software has no
+          API or the integration was never worth the budget.</p>
+      </div>
+
+      <p class="drop-cap">In March 2026, one benchmark result made that assumption harder to defend.</p>
+
+      <div class="threshold-box">
+        <div class="threshold-label">◆ The result · March 2026</div>
+        <p>OpenAI released GPT-5.4 and reported a 75.0 percent success rate on OSWorld-Verified, a benchmark in which an
+          AI agent operates a real desktop computer through screenshots, keyboard, and mouse.<sup><a
+              href="#ref1">[1]</a></sup></p>
+        <p>The human performance level OpenAI cites on the same test is 72.4 percent. GPT-5.2 scored 47.3 percent in the
+          same table.</p>
+        <p>Read it as a signal, not a verdict. The figure is vendor-reported, and getting three tasks in four right is
+          not good enough to hand over your payments run. But the direction changes what is worth testing.</p>
+      </div>
+
+      <div class="upd" id="update">
+        <div class="upd-label">Update · 22 October 2026</div>
+        <p>Benchmarks move fast. On the OSWorld-Verified leaderboard, as copied on 17 October, the top entry is now
+          about 86 percent, and entries from six organisations sit above the human reference. OpenAI's 75 percent is its
+          own March report and does not appear among the verified entries on that copy.<sup><a
+              href="#ref10">[10]</a></sup></p>
+        <div class="lb">
+          <div class="lb-head">OSWorld-Verified · selected entries · bars start at zero · dashed line = human reference
+            72.4%</div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Anthropic</b> claude-fable-5</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:86.0%"></div>
+            </div>
+            <div class="lb-val">86.0%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Anthropic</b> claude-opus-5</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:83.4%"></div>
+            </div>
+            <div class="lb-val">83.4%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Meta</b> Muse Spark 1.1</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:80.7%"></div>
+            </div>
+            <div class="lb-val">80.7%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>H Company</b> Holo3</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:80.4%"></div>
+            </div>
+            <div class="lb-val">80.4%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>MiniMax</b> M3</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:75.2%"></div>
+            </div>
+            <div class="lb-val">75.2%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Alibaba</b> Qwen 3.7 Plus</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:73.3%"></div>
+            </div>
+            <div class="lb-val">73.3%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Moonshot AI</b> Kimi K2.6</div>
+            <div class="lb-track">
+              <div class="lb-bar hi" style="width:73.1%"></div>
+            </div>
+            <div class="lb-val">73.1%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Anthropic</b> claude-sonnet-4-6 (Mar 2026)</div>
+            <div class="lb-track">
+              <div class="lb-bar lo" style="width:72.1%"></div>
+            </div>
+            <div class="lb-val">72.1%</div>
+          </div>
+          <div class="lb-row">
+            <div class="lb-name"><b>Anthropic</b> claude-sonnet-4-5 (Oct 2025)</div>
+            <div class="lb-track">
+              <div class="lb-bar lo" style="width:62.9%"></div>
+            </div>
+            <div class="lb-val">62.9%</div>
+          </div>
+          <div class="lb-note">Read this as pace and breadth, not a ranking. Entries can differ in step limits and agent
+            scaffolding, so read the board's notes before comparing. Confirm every figure on the official leaderboard
+            before relying on it.</div>
+        </div>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-label">In 60 seconds</div>
+        <div class="tldr-row"><span class="tldr-k">Computer use</span><span>A vendor-reported 75% on a real-desktop
+            benchmark, against a 72.4% human reference. Worth piloting. Not worth trusting blindly.</span></div>
+        <div class="tldr-row"><span class="tldr-k">Voice</span><span>Judged against human turn-taking of roughly 200
+            milliseconds. Measure timing on your own process.</span></div>
+        <div class="tldr-row"><span class="tldr-k">Video</span><span>Google documents up to about 8.4 hours of input
+            video per request. Your archive may be queryable.</span></div>
+        <div class="tldr-row"><span class="tldr-k">Physical AI</span><span>Infrastructure planning, not product
+            planning. The sensors you install now are the input layer.</span></div>
+        <div class="tldr-row"><span class="tldr-k">Your move</span><span><a href="#test">Run the five-workflow test</a>
+            this quarter. An interactive worksheet is below.</span></div>
+      </div>
+
+      <!-- SECTION 01 -->
+      <div class="sh-tagged"><span class="sh-num">01 —</span>
+        <h2 class="sh-title">What "Multimodal" Means Now</h2>
+      </div>
+
+      <p>In 2022 and 2023, "multimodal" usually meant a language model with a vision feature attached. You showed it an
+        image and it described what it saw.</p>
+
+      <div class="pull-quote">
+        <p>Today the major labs ship models that take several kinds of input in one request. Google's Gemini models
+          accept text, code, PDFs, images, video, and audio together,<sup><a href="#ref4">[4]</a></sup> and OpenAI says
+          GPT-5.4's computer-use skill is built on its improved general visual perception.<sup><a
+              href="#ref1">[1]</a></sup></p>
+        <cite>The difference is between a system that reads about the world and one that can look at a screen and act on
+          it.</cite>
+      </div>
+
+      <p>That matters commercially for one reason. An AI that can read a screen, hear a voice, or watch a video works
+        from the same raw signals your people use, so it can handle situations nobody wrote an integration for.</p>
+
+      <p>The catch, covered below: handling a situation and handling it reliably are different claims.</p>
+
+      <!-- SECTION 02 -->
+      <div class="sh-tagged"><span class="sh-num">02 —</span>
+        <h2 class="sh-title">The Benchmark Behind the Headline</h2>
+      </div>
+
+      <p><a href="https://os-world.github.io" class="kw">OSWorld-Verified</a> tests something specific: whether an agent
+        can finish real tasks in real desktop software.<sup><a href="#ref2">[2]</a></sup> Not describing what should be
+        done. Doing it, across browsers, office applications, and file managers, from screenshots and mouse and keyboard
+        actions.</p>
+
+      <div class="bench-compare">
+        <div class="bench-header">OSWorld-Verified · March 2026 · vendor-reported<sup><a href="#ref1">[1]</a></sup>
+        </div>
+        <div class="bench-body">
+          <div class="bench-half">
+            <div class="bench-pct" style="color:var(--red);">75%</div>
+            <div class="bench-lbl">GPT-5.4 success rate, as reported by OpenAI</div>
+            <div class="bench-note">Up from 47.3% for GPT-5.2</div>
+          </div>
+          <div class="bench-divider"></div>
+          <div class="bench-half">
+            <div class="bench-pct" style="color:var(--ink3);">72.4%</div>
+            <div class="bench-lbl">Human performance level cited by OpenAI</div>
+            <div class="bench-note">The reference point for the comparison</div>
+          </div>
+        </div>
+      </div>
+
+      <p>Beating a human reference score on a benchmark is not new for AI. What is new is the generality: the agent uses
+        the same visual interface a person does, with no purpose-built integration for each application.</p>
+
+      <p>OpenAI's own table lists GPT-5.3-Codex at 74.0 percent (with a footnote), so the human line was crossed before
+        GPT-5.4. The step change was 47.3 percent for GPT-5.2 to 75 percent for GPT-5.4.</p>
+
+      <p>Now the limit. A 75 percent success rate also means roughly one task in four fails on the benchmark, and your
+        applications are not the benchmark. Independent practitioners say the same: treat the score as evidence on a
+        fixed test harness, not a production warranty.<sup><a href="#ref9">[9]</a></sup></p>
+
+      <div class="pull-quote">
+        <p>The benchmark isn't the story. Your task list is.</p>
+        <cite>Benchmarks change every few months. The list of work your team does at a screen is what you can act
+          on.</cite>
+      </div>
+
+      <!-- SECTION 03 -->
+      <div class="sh-tagged"><span class="sh-num">03 —</span>
+        <h2 class="sh-title">Real-Time Voice: The Timing Threshold</h2>
+      </div>
+
+      <div class="latency-box">
+        <div class="latency-title">The conversational timing benchmark</div>
+        <div class="latency-num">~200ms</div>
+        <p>Human conversation runs on a tight clock. Research on turn-taking across languages finds that the gap between
+          one speaker finishing and the next starting is typically around 200 milliseconds.<sup><a
+              href="#ref3">[3]</a></sup></p>
+        <p>Voice AI that cannot answer near that window feels like waiting on a machine. Voice AI that can feels like a
+          conversation. Latency, more than vocabulary, often decides whether a voice product is usable.</p>
+        <p>Google now offers native audio models through its Gemini Live API, which its documentation describes as built
+          for low-latency, real-time voice and video interactions.<sup><a href="#ref4">[4]</a></sup> Published figures
+          vary with network, region, and configuration, so measure on your own use case.</p>
+      </div>
+
+      <p>First-contact support, appointment scheduling, patient intake, and onboarding calls are all processes where
+        timing shapes whether people stay on the line. Whether today's voice AI clears the bar for yours is an empirical
+        question, and a one-week pilot can answer it.</p>
+
+      <!-- SECTION 04 -->
+      <div class="sh-tagged"><span class="sh-num">04 —</span>
+        <h2 class="sh-title">Video as Data: Hours in a Single Request</h2>
+      </div>
+
+      <p>Video is the most information-dense data type and the hardest to search. A document can be indexed in
+        milliseconds. A recording needs a person to watch it.</p>
+
+      <p>Long-context models change that. Google's documentation lists a context window of about one million tokens for
+        Gemini 2.5 Pro and Flash and a maximum input video length of roughly 8.4 hours per request,<sup><a
+            href="#ref4">[4]</a></sup> and the Gemini 2.5 technical report describes about three hours of video fitting
+        inside the million-token window.<sup><a href="#ref5">[5]</a></sup> The exact figure depends on how the video is
+        sampled.</p>
+
+      <div class="data-row">
+        <div class="data-stat">
+          <div class="data-num">1M</div>
+          <div class="data-lbl">Token context window for Gemini 2.5 Pro and Flash (Google documentation)</div>
+        </div>
+        <div class="data-stat">
+          <div class="data-num">~8.4 hrs</div>
+          <div class="data-lbl">Maximum input video length listed in Google's Vertex AI documentation</div>
+        </div>
+        <div class="data-stat">
+          <div class="data-num">10M</div>
+          <div class="data-lbl">Token context window claimed for Llama 4 Scout (Meta)<sup><a href="#ref6">[6]</a></sup>
+          </div>
+        </div>
+      </div>
+
+      <p>That makes it practical to put questions to a long recording: not "find the frame where the red light appears"
+        but "when does the operator depart from the standard procedure." Accuracy on long video varies, so test on your
+        own footage first.</p>
+
+      <p>If your organisation has recorded production lines, customer calls, training sessions, and site inspections for
+        years, you may be sitting on an archive whose value just changed. The first step is inventory, not new
+        recording.</p>
+
+      <!-- SECTION 05 -->
+      <div class="sh-tagged"><span class="sh-num">05 —</span>
+        <h2 class="sh-title">Physical AI: The Frontier Arriving Next</h2>
+      </div>
+
+      <p>The same foundation models that read documents and watch video are being pointed at the physical world. Google
+        DeepMind's Gemini Robotics programme applies Gemini models to robot perception and action.<sup><a
+            href="#ref7">[7]</a></sup> Tesla has publicly stated production ambitions for its Optimus humanoid
+        robot.<sup><a href="#ref8">[8]</a></sup></p>
+
+      <div class="insight-box">
+        <div class="insight-label">How to read this for planning</div>
+        <p>The near-term significance is not humanoid robots on your factory floor. It is convergence: the models
+          already used for knowledge work are being adapted to the sensors, cameras, and equipment your operations
+          already run.</p>
+        <p>In our view, physical AI is a 2028 enterprise story. That is a judgement, not a forecast anyone can prove.
+          The practical point is that sensor and camera infrastructure installed now will be the input layer for
+          whatever arrives.</p>
+      </div>
+
+      <!-- SECTION 06 -->
+      <div class="sh-tagged"><span class="sh-num">06 —</span>
+        <h2 class="sh-title">Three Industries Where the Workflow Changes</h2>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-label"><span class="industry-tag">Healthcare</span><span class="industry-name">Inputs in
+            different formats</span></div>
+        <p>Diagnosis draws on a scan, a history, lab values, and the patient's own account. Multimodal models can take
+          these together instead of through separate tools, and hospitals and vendors are piloting exactly that. The
+          binding constraint is usually regulatory approval and clinical validation, not raw capability.</p>
+        <p>Specialist imaging models still lead on narrow tasks, so the realistic pattern is a general model
+          coordinating inputs while specialists handle the hard cases.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-label"><span class="industry-tag">Manufacturing</span><span class="industry-name">What is
+            seen, correlated with what is heard</span></div>
+        <p>Visual inspection is already mature. The multimodal step combines it with sound, such as the acoustic
+          signature of equipment drifting out of tolerance, and with live operational data. One system can then link a
+          visual defect to the machine behaviour behind it, work that used to depend on experienced engineers moving
+          between systems.</p>
+      </div>
+
+      <div class="industry-card">
+        <div class="industry-label"><span class="industry-tag">Financial Services</span><span
+            class="industry-name">Identity, documents, and behaviour in one pipeline</span></div>
+        <p>Video identity checks, document verification, and behavioural signals can now run in a single pipeline, and
+          video KYC is already used in several jurisdictions. Capability and accountability rise together: a system that
+          verifies identity from video and voice also creates records and decisions a regulator can ask about.</p>
+      </div>
+
+      <!-- SECTION 07 -->
+      <div class="sh-tagged"><span class="sh-num">07 —</span>
+        <h2 class="sh-title">Where It Breaks</h2>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">Three honest limits</div>
+        <p><strong>Benchmarks are not production.</strong> OSWorld-Verified is a fixed test, and the headline figure is
+          vendor-reported. A one-in-four failure rate is tolerable on a research benchmark and unacceptable when the
+          task is sending a payment or deleting a record. Computer-use agents inherit the risks of any automation that
+          can click purchase, send, or delete, so they need step limits, narrow permissions, and human review.</p>
+        <p><strong>General models do not always beat specialists.</strong> A model trained only on medical imaging or
+          legal transcription can still outperform a general model on that narrow task. The case for general multimodal
+          AI is that it handles together many tasks that once needed several separate systems.</p>
+        <p><strong>Privacy duties rise with the modalities.</strong> Audio and video of customers and staff are personal
+          data under GDPR and similar laws, and being able to analyse a call for emotion is not permission to do so.
+          Build the compliance review before deployment, not after.</p>
+      </div>
+
+      <!-- SECTION 08 -->
+      <div id="test"></div>
+      <div class="sh-tagged"><span class="sh-num">08 —</span>
+        <h2 class="sh-title">The Five-Workflow Test</h2>
+      </div>
+
+      <p>Everything above comes down to one exercise you can finish in an afternoon. It tells you where to test, what to
+        measure, and what to leave alone.</p>
+
+      <div class="audit">
+        <div class="audit-head"><span>The five-workflow test</span><span class="audit-save">Save this</span></div>
+        <div class="audit-body">
+          <div class="audit-step">
+            <div class="audit-n">1</div>
+            <div class="audit-text"><strong>List five workflows.</strong> Pick work where a person sits at a screen
+              moving information between systems: re-keying, copying, checking, updating, downloading.</div>
+          </div>
+          <div class="audit-step">
+            <div class="audit-n">2</div>
+            <div class="audit-text"><strong>Score each one from 1 to 3 on five questions.</strong>
+              <div class="audit-grid">
+                <span>Volume</span><span>How often per week? 3 = daily or more</span>
+                <span>Consistency</span><span>Same steps each time? 3 = nearly always</span>
+                <span>Cost of a mistake</span><span>3 = cheap to get wrong</span>
+                <span>Reversibility</span><span>3 = errors are easy to undo</span>
+                <span>Access</span><span>3 = no API, so a person has to click through it</span>
+              </div>
+            </div>
+          </div>
+          <div class="audit-step">
+            <div class="audit-n">3</div>
+            <div class="audit-text"><strong>Pick the pilot.</strong> Choose the highest total where cost of a mistake
+              and reversibility both score 3. Do not start with payments, deletions, or anything customer-facing.</div>
+          </div>
+          <div class="audit-step">
+            <div class="audit-n">4</div>
+            <div class="audit-text"><strong>Run it safely for two weeks.</strong> Use an agent with human review, a step
+              limit, and narrow permissions. Record the failure rate against your human baseline.</div>
+          </div>
+          <div class="audit-step">
+            <div class="audit-n">5</div>
+            <div class="audit-text"><strong>Decide on your number, not the vendor's.</strong> If the failure rate is
+              acceptable for that workflow, move to the next one. If not, you learned it cheaply.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool" id="worksheet">
+        <div class="tool-head"><span>Interactive worksheet</span><span class="tool-tag">Runs in your browser · nothing
+            is sent anywhere</span></div>
+        <div class="tool-body" onchange="ws()" oninput="ws()">
+          <p class="tool-help">Name five workflows and score each from 1 to 3. For cost of a mistake, 3 means cheap to
+            get wrong. For reversibility, 3 means easy to undo. For no API, 3 means a person has to click through it. A
+            workflow is only pilot-safe when both cost of a mistake and reversibility score 3.</p>
+          <div class="ws-cols"><span>Workflow</span>
+            <div class="ws-sel"><span>Volume</span><span>Consistency</span><span>Cost of a
+                mistake</span><span>Reversibility</span><span>No API</span></div><span>Total</span><span>Status</span>
+          </div>
+          <div class="ws-row"><input class="ws-name" type="text"
+              placeholder="Workflow 1, e.g. re-key supplier invoices">
+            <div class="ws-sel"><select aria-label="Volume">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Consistency">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Cost of a mistake">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Reversibility">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="No API">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select></div>
+            <div class="ws-total">10</div>
+            <div class="ws-flag">Not first</div>
+          </div>
+          <div class="ws-row"><input class="ws-name" type="text"
+              placeholder="Workflow 2, e.g. re-key supplier invoices">
+            <div class="ws-sel"><select aria-label="Volume">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Consistency">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Cost of a mistake">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Reversibility">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="No API">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select></div>
+            <div class="ws-total">10</div>
+            <div class="ws-flag">Not first</div>
+          </div>
+          <div class="ws-row"><input class="ws-name" type="text"
+              placeholder="Workflow 3, e.g. re-key supplier invoices">
+            <div class="ws-sel"><select aria-label="Volume">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Consistency">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Cost of a mistake">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Reversibility">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="No API">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select></div>
+            <div class="ws-total">10</div>
+            <div class="ws-flag">Not first</div>
+          </div>
+          <div class="ws-row"><input class="ws-name" type="text"
+              placeholder="Workflow 4, e.g. re-key supplier invoices">
+            <div class="ws-sel"><select aria-label="Volume">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Consistency">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Cost of a mistake">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Reversibility">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="No API">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select></div>
+            <div class="ws-total">10</div>
+            <div class="ws-flag">Not first</div>
+          </div>
+          <div class="ws-row"><input class="ws-name" type="text"
+              placeholder="Workflow 5, e.g. re-key supplier invoices">
+            <div class="ws-sel"><select aria-label="Volume">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Consistency">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Cost of a mistake">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="Reversibility">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select><select aria-label="No API">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select></div>
+            <div class="ws-total">10</div>
+            <div class="ws-flag">Not first</div>
+          </div>
+          <div class="ws-result" id="ws-result"></div>
+          <button class="tool-btn" id="copyScoresBtn" onclick="copyWorksheetScores()">Copy my scores</button>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <div class="action-header">Two more starting points</div>
+        <div class="action-body">
+          <div class="action-row">
+            <span class="action-tag">Video inventory</span>
+            <span class="action-desc">Catalogue the video you already record and do not use: production footage,
+              customer calls, training sessions, site inspections. Test a long-context model on a small sample before
+              deciding whether the archive is worth processing.</span>
+          </div>
+          <div class="action-row">
+            <span class="action-tag">Voice timing test</span>
+            <span class="action-desc">Pick one voice process, such as first-contact support, scheduling, or intake.
+              Measure response timing and task completion against your human baseline for a week. It costs less than a
+              week of human labour on the same process.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="measure"></div>
+      <div class="sh-tagged"><span class="sh-num">09 —</span>
+        <h2 class="sh-title">Measure Your Failure Rate Honestly</h2>
+      </div>
+      <p>A pilot is only useful if its result is believable. Three rules keep it honest.</p>
+      <p><strong>Write the stop rule first.</strong> Decide before you start what failure rate pauses the pilot.
+        <strong>Count every correction.</strong> A task a reviewer had to fix is a failure for planning purposes, even
+        if the final record was right. <strong>Report the range, not just the average.</strong> Small samples mislead: 3
+        failures in 20 tasks is 15 percent, but the plausible range runs from about 5 percent to 36 percent.</p>
+      <div class="tool">
+        <div class="tool-head"><span>Failure-rate calculator</span><span class="tool-tag">Wilson 95% interval</span>
+        </div>
+        <div class="tool-body" oninput="fr()">
+          <div class="fr-in"><label>Tasks run <input id="fr-n" type="number" min="1" value="40"></label><label>Tasks
+              that failed or needed correction <input id="fr-f" type="number" min="0" value="6"></label></div>
+          <div class="ws-result" id="fr-out"></div>
+        </div>
+      </div>
+
+      <div id="safety"></div>
+      <div class="sh-tagged"><span class="sh-num">10 —</span>
+        <h2 class="sh-title">Pilot Safety Checklist</h2>
+      </div>
+      <p>These are our recommended controls for a first computer-use pilot. Tick them off as you set them up.</p>
+      <div class="chk-box"><label class="chk"><input type="checkbox"><span><b>Scope small.</b> One workflow, one team,
+            read-mostly tasks first.</span></label><label class="chk"><input type="checkbox"><span><b>Least
+              privilege.</b> Use a dedicated account with no admin rights and no payment or deletion
+            permissions.</span></label><label class="chk"><input type="checkbox"><span><b>Limit steps and time.</b> Set
+            a maximum number of actions and minutes per task so a stuck agent stops.</span></label><label
+          class="chk"><input type="checkbox"><span><b>Review every output at first.</b> Move to sampling only after the
+            failure rate is known.</span></label><label class="chk"><input type="checkbox"><span><b>Log everything.</b>
+            Keep a record of actions and screens, retained under your data policy.</span></label><label
+          class="chk"><input type="checkbox"><span><b>Make it reversible.</b> Work on copies or in a sandbox so any
+            change can be undone.</span></label><label class="chk"><input type="checkbox"><span><b>Set the stop rule in
+              advance.</b> Pause the pilot if the failure rate passes the number you wrote down before
+            starting.</span></label><label class="chk"><input type="checkbox"><span><b>Keep sensitive data out</b> until
+            the privacy review is done.</span></label><label class="chk"><input type="checkbox"><span><b>Beware
+              untrusted content.</b> Agents that read web pages or emails can be steered by hostile text, so do not give
+            a browsing agent powerful permissions.</span></label></div>
+
+      <div id="vendor"></div>
+      <div class="sh-tagged"><span class="sh-num">11 —</span>
+        <h2 class="sh-title">Eight Questions for Any Vendor</h2>
+      </div>
+      <p>A headline score is a starting point for a conversation. Ask these before you sign anything.</p>
+      <ol class="vq">
+        <li>Which benchmark configuration produced your headline number, and what were the step limits?</li>
+        <li>How does it fail, and can you share the failure categories?</li>
+        <li>Is our data used for training or retained, and for how long?</li>
+        <li>What audit logs and screen recordings do we get?</li>
+        <li>How do permissions work, and can we restrict the agent to specific apps?</li>
+        <li>What happens when a task goes wrong halfway through?</li>
+        <li>How is pricing set: per task, per step, per seat?</li>
+        <li>Which parts of this have independent evaluation, not just your own?</li>
+      </ol>
+
+      <div id="privacy"></div>
+      <div class="sh-tagged"><span class="sh-num">12 —</span>
+        <h2 class="sh-title">Privacy Map by Modality</h2>
+      </div>
+      <p>Each new input type brings its own duties. This is a starting map, not legal advice, so confirm the rules that
+        apply where you operate.</p>
+      <div class="mx">
+        <div class="mx-row">
+          <div class="mx-k">Screen and computer use</div>
+          <div>Screenshots can capture personal data and credentials. Treat the agent like a new employee with access to
+            whatever is on screen.</div>
+        </div>
+        <div class="mx-row">
+          <div class="mx-k">Voice</div>
+          <div>Recordings need notice and a lawful basis. Voice used to identify a person can count as biometric data
+            with stricter rules in some laws, including GDPR.</div>
+        </div>
+        <div class="mx-row">
+          <div class="mx-k">Video</div>
+          <div>Faces and workplace footage raise monitoring and biometric questions. Check local employment and privacy
+            law before analysing staff or customer video.</div>
+        </div>
+        <div class="mx-row">
+          <div class="mx-k">Documents</div>
+          <div>Contracts, invoices, and records often hold personal data. Confirm where processing happens and whether a
+            vendor may train on it.</div>
+        </div>
+      </div>
+
+      <div id="faq"></div>
+      <div class="sh-tagged"><span class="sh-num">13 —</span>
+        <h2 class="sh-title">Questions Readers Ask</h2>
+      </div>
+      <div class="qa">
+        <div class="q">Does a score above 72.4% mean AI is better than my staff?</div>
+        <div class="a">No. The score is a success rate on a fixed set of benchmark tasks, compared with a reference
+          level. Your tasks, software, and risk tolerance are different. It tells you what is worth testing, not what to
+          replace.</div>
+      </div>
+      <div class="qa">
+        <div class="q">Should we wait for better models?</div>
+        <div class="a">In our view, no. Models will keep improving, but the list of workflows, the pilot design, and the
+          failure-rate method carry over to each new model. Teams that have them can test faster.</div>
+      </div>
+      <div class="qa">
+        <div class="q">What does "vendor-reported" mean, and why does it matter?</div>
+        <div class="a">The company that built the model ran or published the evaluation. That can be accurate, but it is
+          not independent. Look for entries verified on the benchmark's own board, and always measure on your own tasks.
+        </div>
+      </div>
+      <div class="qa">
+        <div class="q">How long should a pilot run?</div>
+        <div class="a">Long enough to see a meaningful number of tasks. The calculator above shows why: with 20 tasks,
+          the plausible failure range is very wide. Aim for at least 30 tasks and two weeks.</div>
+      </div>
+      <div class="qa">
+        <div class="q">What does this mean for jobs?</div>
+        <div class="a">This issue does not claim roles disappear. Our view is that the first effect is on repetitive
+          screen-moving tasks, and what happens next depends on how organisations choose to use the time.</div>
+      </div>
+
+      <div class="prediction">
+        <div class="prediction-label">◆ Our View: Where This Goes</div>
+        <p>By 2028, the main interface between enterprise AI and business software will not be an API or a text prompt.
+          It will be the one people already use: a screen, a camera, a microphone. This is a forecast, not a fact. The
+          reasoning is that most business software was built for people, so an agent that can use it as a person does
+          can reach systems no integration project ever will.</p>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">✦</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="takeaways">
+        <div class="tk-header">Six Things Worth Acting On</div>
+        <div class="tk-body">
+          <div class="tk-item">
+            <div class="tk-num">1</div>
+            <div class="tk-text"><strong>Treat 75% as a signal to pilot, not a guarantee.</strong> A vendor-reported
+              score on a fixed benchmark means agents are worth testing on your own workflows, with human review.</div>
+          </div>
+          <div class="tk-item">
+            <div class="tk-num">2</div>
+            <div class="tk-text"><strong>Start with your task list, not the model.</strong> The five-workflow test tells
+              you where a pilot is cheap, reversible, and worth the effort.</div>
+          </div>
+          <div class="tk-item">
+            <div class="tk-num">3</div>
+            <div class="tk-text"><strong>Judge voice AI against human timing.</strong> Conversational gaps run around
+              200 milliseconds. Measure response time on your own use case.</div>
+          </div>
+          <div class="tk-item">
+            <div class="tk-num">4</div>
+            <div class="tk-text"><strong>Inventory your video before buying anything.</strong> Google documents up to
+              about 8.4 hours per request. Your archive may already be worth querying.</div>
+          </div>
+          <div class="tk-item">
+            <div class="tk-num">5</div>
+            <div class="tk-text"><strong>Treat physical AI as infrastructure planning.</strong> The sensors and cameras
+              you install now are the input layer for robotics built on the same foundation models.</div>
+          </div>
+          <div class="tk-item">
+            <div class="tk-num">6</div>
+            <div class="tk-text"><strong>Do the privacy work first.</strong> Audio and video of customers and staff
+              trigger GDPR, CCPA, and sector rules. Build the review before deployment.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sh-tagged" style="margin-top:44px;"><span class="sh-num">✦</span>
+        <h2 class="sh-title">Closing</h2>
+      </div>
+
+      <p>Benchmarks change every few months. New models will post new numbers, and this one will look dated.</p>
+
+      <p>The list of work your team does at a screen is the part that lasts.</p>
+
+      <p>None of this requires believing the hype. It requires a list, a pilot, and an honest failure rate.</p>
+
+      <p style="font-style:italic;color:var(--ink2);">Plan for perception. Test before you trust.</p>
+
+      <p style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--red);">Which five are yours?</p>
+
+      <div class="prev-issue">
+        <div>
+          <div class="prev-label">← Read Previous Issue</div>
+          <div class="prev-title"><a href="the_ai_edge_issue04.html" style="color:var(--ink);border-bottom:none;">Issue #04 · The AI Safety Debate Has a Timing Problem</a></div>
+        </div>
+        <a href="the_ai_edge_issue04.html" class="prev-link">Read Issue #04 ➔</a>
+      </div>
+
+      <div class="next-issue">
+        <div class="next-label">Coming next month — Issue #06</div>
+        <div class="next-title">Edge AI: Intelligence Moving Off the Cloud</div>
+        <p class="next-desc">The AI in your pocket no longer needs a data centre. The shift from cloud-dependent to
+          edge-native AI is happening across phones, vehicles, industrial equipment, and medical devices at the same
+          time, and it changes the economics, privacy profile, and competitive dynamics of AI deployment.</p>
+      </div>
+
+      <div class="references" id="references">
+        <div class="ref-section-title">References &amp; Sources</div>
+        <ol class="ref-list">
+          <li id="ref1">OpenAI — Introducing GPT-5.4 (March 2026). OSWorld-Verified: GPT-5.4 75.0%, GPT-5.3-Codex 74.0%
+            (footnoted), GPT-5.2 47.3%; human performance cited at 72.4%. Vendor-reported. <a
+              href="https://openai.com/index/introducing-gpt-5-4/" class="ref-link">openai.com/index/introducing-gpt-5-4
+              ↗</a></li>
+          <li id="ref2">OSWorld — benchmark of computer-use agents in real desktop environments. <a
+              href="https://os-world.github.io" class="ref-link">os-world.github.io ↗</a></li>
+          <li id="ref3">Stivers et al. (2009), "Universals and cultural variation in turn-taking in conversation,"
+            Proceedings of the National Academy of Sciences. Typical gap between speakers of about 200 milliseconds.
+          </li>
+          <li id="ref4">Google — Gemini models documentation: supported inputs (text, code, PDFs, images, video, audio),
+            1,048,576-token context window, maximum input video length of about 8.4 hours, and Gemini Live API native
+            audio models. <a href="https://firebase.google.com/docs/vertex-ai/gemini-models"
+              class="ref-link">firebase.google.com/docs/vertex-ai/gemini-models ↗</a></li>
+          <li id="ref5">Gemini 2.5 technical report, as summarised by Simon Willison (June 2025): about three hours of
+            video within a one-million-token window. <a href="https://simonwillison.net/2025/Jun/17/gemini-2-5/"
+              class="ref-link">simonwillison.net ↗</a></li>
+          <li id="ref6">Meta AI — Llama 4 multimodal models, including the 10-million-token context claim for Llama 4
+            Scout (April 2025). <a href="https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+              class="ref-link">ai.meta.com ↗</a></li>
+          <li id="ref7">Google DeepMind — Gemini Robotics. <a
+              href="https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+              class="ref-link">deepmind.google ↗</a></li>
+          <li id="ref8">Tesla — Optimus humanoid robot programme. <a href="https://www.tesla.com/optimus"
+              class="ref-link">tesla.com/optimus ↗</a></li>
+          <li id="ref9">Apify — "GPT-5.4 Native Computer Use: What It Is, How It Benchmarks, and How to Use It."
+            Cautions that OSWorld-Verified is evidence on a fixed harness and results need validation on your own
+            applications. <a href="https://use-apify.com/blog/gpt-5-4-computer-use-deep-dive"
+              class="ref-link">use-apify.com ↗</a></li>
+          <li id="ref10">OSWorld-Verified leaderboard, as copied by Developers Digest (checked 17 October 2026). Confirm
+            on the official board before relying on any figure. <a
+              href="https://www.developersdigest.tech/benchmarks/osworld"
+              class="ref-link">developersdigest.tech/benchmarks/osworld ↗</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-brand"><a href="index.html">The <span>AI</span> Edge</a></div>
+      <div class="footer-info">Issue #05 · November 2026<br>Monthly · LinkedIn Newsletter<br>Independent · No Sponsored
+        Content</div>
+    </div>
+
+  </div>
+  <script>
+    function ws() {
+      var rows = document.querySelectorAll('.ws-row'), best = -1, bi = -1, out = [];
+      rows.forEach(function (r, i) { var nm = r.querySelector('.ws-name').value || ('Workflow ' + (i + 1)); var v = [].map.call(r.querySelectorAll('select'), function (x) { return +x.value }); var t = v.reduce(function (a, b) { return a + b }, 0); var ok = v[2] === 3 && v[3] === 3; r.querySelector('.ws-total').textContent = t; r.querySelector('.ws-flag').textContent = ok ? 'Pilot-safe' : 'Not first'; r.classList.toggle('ok', ok); if (ok && t > best) { best = t; bi = i; } out.push(nm + ': ' + t + (ok ? ' (pilot-safe)' : '')); });
+      rows.forEach(function (r, i) { r.classList.toggle('top', i === bi) });
+      var msg = bi < 0 ? 'No workflow is both cheap to get wrong and easy to undo yet. Pick a different task, or add safeguards that make mistakes cheaper to reverse.' : 'Suggested first pilot: ' + (rows[bi].querySelector('.ws-name').value || ('Workflow ' + (bi + 1))) + ' (score ' + best + ' of 15).';
+      document.getElementById('ws-result').textContent = msg; window._wsText = out.join('\n') + '\n' + msg;
+    }
+    function fr() {
+      var n = +document.getElementById('fr-n').value, f = +document.getElementById('fr-f').value, o = document.getElementById('fr-out');
+      if (!(n > 0) || f < 0 || f > n) { o.textContent = 'Enter tasks run and failures (failures cannot exceed tasks).'; return; }
+      var p = f / n, z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d, lo = Math.max(0, c - h), hi = Math.min(1, c + h);
+      o.innerHTML = 'Failure rate <b>' + (p * 100).toFixed(1) + '%</b> (' + f + ' of ' + n + '). Plausible range at 95% confidence: <b>' + (lo * 100).toFixed(1) + '% to ' + (hi * 100).toFixed(1) + '%</b>.' + (n < 30 ? ' That range is wide. Run more tasks before you decide.' : '');
+    }
+    function copyWorksheetScores() {
+      var btn = document.getElementById('copyScoresBtn');
+      var text = window._wsText || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (btn) {
+            var prev = btn.textContent;
+            btn.textContent = 'Scores Copied! ✓';
+            btn.style.background = '#1F7A4D';
+            setTimeout(function () { btn.textContent = prev; btn.style.background = ''; }, 2200);
+          }
+        });
+      }
+    }
+    ws(); fr();
+  </script>
+</body>
+
+</html>

@@ -182,6 +182,23 @@ function generateWelcomeEmail({ recipientEmail, siteUrl = 'https://theaiedge.net
                 LATEST PUBLISHED ISSUES (START READING)
               </div>
 
+              <!-- Issue #05 -->
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 12px; border-bottom: 1px solid #26160E; padding-bottom: 12px;">
+                <tr>
+                  <td valign="top" style="width: 70px; font-family: 'Space Mono', monospace; font-size: 11px; color: #B83200; font-weight: bold; padding-top: 2px;">
+                    ISSUE #05
+                  </td>
+                  <td valign="top">
+                    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 600; color: #F0E8DC; line-height: 1.3;">
+                      <a href="${siteUrl}/the_ai_edge_issue05.html" style="color: #F0E8DC; text-decoration: none;">AI Has Beaten the Human Baseline at Using a Computer</a>
+                    </div>
+                    <div style="font-size: 13px; color: #9A8C7C; margin-top: 4px; line-height: 1.4;">
+                      November 2026 · 15 Min Read · OSWorld-Verified benchmarks, computer-use agents, and interactive pilot worksheet.
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
               <!-- Issue #04 -->
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 12px; border-bottom: 1px solid #26160E; padding-bottom: 12px;">
                 <tr>
