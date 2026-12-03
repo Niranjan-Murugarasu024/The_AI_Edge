@@ -182,6 +182,23 @@ function generateWelcomeEmail({ recipientEmail, siteUrl = 'https://theaiedge.net
                 LATEST PUBLISHED ISSUES (START READING)
               </div>
 
+              <!-- Issue #06 -->
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 12px; border-bottom: 1px solid #26160E; padding-bottom: 12px;">
+                <tr>
+                  <td valign="top" style="width: 70px; font-family: 'Space Mono', monospace; font-size: 11px; color: #B83200; font-weight: bold; padding-top: 2px;">
+                    ISSUE #06
+                  </td>
+                  <td valign="top">
+                    <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 600; color: #F0E8DC; line-height: 1.3;">
+                      <a href="${siteUrl}/the_ai_edge_issue06.html" style="color: #F0E8DC; text-decoration: none;">Your Next Laptop Is Competing With a Data Centre</a>
+                    </div>
+                    <div style="font-size: 13px; color: #9A8C7C; margin-top: 4px; line-height: 1.4;">
+                      December 2026 · 10 Min Read · Memory costs, model-fit arithmetic, and an edge-or-cloud placement test.
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
               <!-- Issue #05 -->
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 12px; border-bottom: 1px solid #26160E; padding-bottom: 12px;">
                 <tr>
@@ -337,16 +354,22 @@ OUR EDITORIAL COMMITMENT TO YOU
 -------------------------------------------------------
 LATEST PUBLISHED ISSUES (START READING)
 -------------------------------------------------------
-1. Issue #04: The AI Safety Debate Has a Timing Problem (October 2026)
+1. Issue #06: Your Next Laptop Is Competing With a Data Centre (December 2026)
+   Link: ${siteUrl}/the_ai_edge_issue06.html
+
+2. Issue #05: AI Has Beaten the Human Baseline at Using a Computer (November 2026)
+   Link: ${siteUrl}/the_ai_edge_issue05.html
+
+3. Issue #04: The AI Safety Debate Has a Timing Problem (October 2026)
    Link: ${siteUrl}/the_ai_edge_issue04.html
 
-2. Issue #03: The Last Profession to Fall — AI in Legal & Compliance (August 2026)
+4. Issue #03: The Last Profession to Fall — AI in Legal & Compliance (August 2026)
    Link: ${siteUrl}/the_ai_edge_issue03.html
 
-3. Issue #02: Small But Lethal — The Rise of Small Language Models (July 2026)
+5. Issue #02: Small But Lethal — The Rise of Small Language Models (July 2026)
    Link: ${siteUrl}/the_ai_edge_issue02.html
 
-4. Issue #01: AI Agents — The End of Traditional Workflows (June 2026)
+6. Issue #01: AI Agents — The End of Traditional Workflows (June 2026)
    Link: ${siteUrl}/the_ai_edge_issue01.html
 
 Explore the complete journal archive:

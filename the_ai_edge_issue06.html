@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="On-device AI is spreading while memory costs push device prices up. Plain-English explainer, a memory calculator, and a placement test for your next refresh.">
+<meta property="og:title" content="Your Next Laptop Is Competing With a Data Centre — The AI Edge">
+<meta property="og:description" content="Why AI is making devices pricier, explained in plain English, with a five-minute test you can use today.">
+<meta property="og:type" content="article">
+<title>The AI Edge — Issue #06 · Your Next Laptop Is Competing With a Data Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F8F5F1;--ink:#1A1714;--ink2:#5C5650;--ink3:#9A948E;
+  --red:#B83200;--red-pale:#FBF0EB;--red-mid:#E8D4CB;
+  --gold:#A07828;--gold-pale:#FBF4E8;
+  --border:#DDD8D2;--dark:#1E0E06;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Lora',Georgia,serif;
+  --mono:'Space Mono','Courier New',monospace;
+}
+html{background:#E8E4DF;font-size:18px;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;min-height:100vh;}
+.page{max-width:760px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,0.08);}
+a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-mid);transition:border-color .2s,color .2s;}
+a:hover{color:var(--dark);border-bottom-color:var(--red);}
+a:focus{outline:2px solid var(--red);outline-offset:2px;}
+.kw{border-bottom:1px dotted var(--red-mid);}
+.kw:hover{border-bottom:1px solid var(--red);}
+sup a{border-bottom:none;font-family:var(--mono);font-size:10px;color:var(--red);font-weight:700;}
+.ref-link{font-family:var(--mono);font-size:11px;color:var(--red);border-bottom:none;}
+.ref-link:hover{text-decoration:underline;}
+.top-strip{background:var(--dark);color:#C8B89A;padding:7px 24px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+.top-strip a{color:#E8C88A;border-bottom:none;}
+.top-strip a:hover{color:#F0E8DC;text-decoration:underline;}
+.masthead{padding:38px 52px 0;border-bottom:1px solid var(--border);text-align:center;}
+.masthead-rule{height:3px;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);margin-bottom:26px;}
+.masthead-name{font-family:var(--serif);font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:-1px;color:var(--ink);line-height:1;}
+.masthead-name a{color:var(--ink);border-bottom:none;}
+.masthead-name a span{color:var(--red);}
+.masthead-name a:hover{opacity:.85;}
+.masthead-tagline{font-family:var(--mono);font-size:9.5px;letter-spacing:3px;color:var(--ink3);text-transform:uppercase;margin-top:8px;margin-bottom:18px;}
+.masthead-meta{display:flex;justify-content:center;align-items:center;gap:16px;padding:11px 0;border-top:.5px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;flex-wrap:wrap;}
+.dot{color:var(--red);}
+.article-header{padding:46px 52px 0;}
+.article-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:15px;display:flex;align-items:center;gap:10px;}
+.article-label::after{content:'';flex:1;height:1px;background:var(--red-mid);}
+.article-title{font-family:var(--serif);font-size:clamp(26px,4.8vw,40px);font-weight:700;line-height:1.12;color:var(--ink);margin-bottom:10px;letter-spacing:-.5px;}
+.article-title a{color:var(--ink);border-bottom:none;}
+.article-title a:hover{color:var(--red);}
+.article-sub-title{font-family:var(--serif);font-size:clamp(15px,2.5vw,18px);font-weight:400;font-style:italic;color:var(--ink2);margin-bottom:18px;line-height:1.4;}
+.article-subtitle{font-family:var(--body);font-size:17px;font-style:italic;color:var(--ink2);line-height:1.65;border-left:3px solid var(--red);padding-left:18px;margin-bottom:22px;}
+.article-byline{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;flex-wrap:wrap;}
+.byline-dot{color:var(--border);}
+.read-time{color:var(--gold);}
+.article-body{padding:38px 52px 52px;}
+.article-body p{margin-bottom:1.2em;font-size:17px;color:var(--ink);line-height:1.85;}
+.drop-cap::first-letter{font-family:var(--serif);font-size:4.5em;font-weight:900;float:left;line-height:.72;margin-right:9px;margin-top:7px;color:var(--red);}
+.sh-tagged{display:flex;align-items:baseline;gap:11px;margin:44px 0 16px;}
+.sh-num{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:1px;flex-shrink:0;}
+.sh-title{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);line-height:1.3;}
+.section-break{height:1px;background:var(--border);margin:44px 0 36px;}
+/* THRESHOLD BOX */
+.threshold-box{margin:28px 0;background:var(--dark);padding:26px 28px;position:relative;overflow:hidden;}
+.threshold-box::before{content:'';position:absolute;top:-10px;right:14px;font-size:90px;color:rgba(184,50,0,.18);font-family:var(--serif);font-weight:900;line-height:1;}
+.threshold-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:14px;}
+.threshold-box p{font-family:var(--serif);font-size:17px;font-style:italic;font-weight:600;color:#F0E8DC;line-height:1.6;margin-bottom:.9em;}
+.threshold-box p:last-child{margin-bottom:0;}
+/* BENCHMARK COMPARE */
+.bench-compare{margin:26px 0;border:1px solid var(--border);background:#fff;overflow:hidden;}
+.bench-header{background:var(--dark);color:#E8C8A8;padding:9px 18px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;}
+.bench-body{display:grid;grid-template-columns:1fr 1px 1fr;}
+.bench-half{padding:20px 22px;text-align:center;}
+.bench-divider{background:var(--border);}
+.bench-pct{font-family:var(--serif);font-size:48px;font-weight:900;line-height:1;margin-bottom:6px;}
+.bench-lbl{font-family:var(--mono);font-size:8.5px;color:var(--ink2);letter-spacing:1px;text-transform:uppercase;line-height:1.6;}
+.bench-note{font-size:13px;color:var(--ink3);font-style:italic;margin-top:5px;}
+/* DATA CALLOUT */
+.data-row{margin:26px 0;background:var(--gold-pale);border:1px solid #D4B87A;border-left:4px solid var(--gold);padding:20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;}
+.data-stat{text-align:center;}
+.data-num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:5px;}
+.data-lbl{font-family:var(--mono);font-size:8.5px;color:var(--ink2);letter-spacing:1px;text-transform:uppercase;line-height:1.5;}
+/* LATENCY BOX */
+.latency-box{margin:26px 0;border:1px solid var(--border);border-left:4px solid var(--red);background:var(--red-pale);padding:20px 24px;}
+.latency-num{font-family:var(--serif);font-size:48px;font-weight:900;color:var(--red);line-height:1;margin-bottom:6px;}
+.latency-title{font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.latency-box p{font-size:15px;color:var(--ink2);line-height:1.7;margin-bottom:.75em;}
+.latency-box p:last-child{margin-bottom:0;}
+/* INDUSTRY CARDS */
+.industry-card{margin:20px 0;padding:20px 22px;border:1px solid var(--border);border-top:3px solid var(--red);background:#fff;}
+.industry-label{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.industry-tag{font-family:var(--mono);font-size:8.5px;padding:2px 8px;background:var(--red-pale);color:var(--red);border:.5px solid var(--red-mid);letter-spacing:1px;text-transform:uppercase;}
+.industry-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);}
+.industry-card p{font-size:15px!important;margin-bottom:.75em!important;color:var(--ink2)!important;line-height:1.7!important;}
+.industry-card p::first-letter{all:unset;}
+.industry-card p:last-child{margin-bottom:0!important;}
+/* PULL QUOTE */
+.pull-quote{margin:32px -6px;padding:24px 28px;border-left:4px solid var(--red);background:var(--red-pale);}
+.pull-quote p{font-family:var(--serif);font-size:20px;font-style:italic;font-weight:600;color:var(--dark);line-height:1.5;margin:0!important;}
+.pull-quote p::first-letter{all:unset;}
+.pull-quote cite{display:block;font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-top:9px;}
+/* ACTION BOX */
+.action-box{margin:24px 0;border:1px solid var(--border);background:#fff;}
+.action-header{background:var(--dark);color:#E8C8A8;padding:9px 18px;font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;}
+.action-body{padding:14px 18px;}
+.action-row{display:flex;gap:14px;padding:10px 0;border-bottom:.5px solid var(--border);align-items:flex-start;}
+.action-row:last-child{border-bottom:none;}
+.action-tag{font-family:var(--mono);font-size:8.5px;padding:2px 8px;background:var(--red-pale);color:var(--red);border:.5px solid var(--red-mid);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.action-desc{font-family:var(--body);font-size:14.5px;color:var(--ink2);line-height:1.65;}
+/* INSIGHT BOX */
+.insight-box{margin:24px 0;border:1px solid var(--border);background:#fff;padding:20px 22px;}
+.insight-label{font-family:var(--mono);font-size:8.5px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;}
+.insight-box p{font-size:15px!important;color:var(--ink2)!important;line-height:1.7!important;margin-bottom:.75em!important;}
+.insight-box p::first-letter{all:unset;}
+.insight-box p:last-child{margin-bottom:0!important;}
+/* PREDICTION */
+.prediction{margin:32px 0;background:var(--dark);padding:28px;position:relative;overflow:hidden;}
+.prediction::before{content:'❝';position:absolute;top:-10px;right:18px;font-size:100px;color:rgba(184,50,0,.18);font-family:var(--serif);line-height:1;}
+.prediction-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:12px;}
+.prediction p{font-family:var(--serif);font-size:19px;font-style:italic;font-weight:600;color:#F0E8DC;line-height:1.55;margin:0!important;}
+.prediction p::first-letter{all:unset;}
+/* TAKEAWAYS */
+.takeaways{margin:40px 0;border:1px solid var(--red-mid);}
+.tk-header{background:var(--red);color:#fff;padding:11px 22px;font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;}
+.tk-body{padding:20px 22px;background:var(--red-pale);}
+.tk-item{display:flex;gap:14px;margin-bottom:15px;align-items:flex-start;}
+.tk-item:last-child{margin-bottom:0;}
+.tk-num{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--red);line-height:1;flex-shrink:0;min-width:18px;}
+.tk-text{font-size:15px;color:var(--ink2);line-height:1.65;}
+.tk-text strong{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--dark);display:block;margin-bottom:2px;}
+.divider{display:flex;align-items:center;gap:14px;margin:30px 0;}
+.divider-line{flex:1;height:.5px;background:var(--border);}
+.divider-ornament{font-family:var(--serif);font-size:17px;color:var(--red);opacity:.6;}
+.next-issue{margin:40px 0 0;background:#fff;border:1px solid var(--border);padding:22px 24px;}
+.next-label{font-family:var(--mono);font-size:8.5px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:7px;}
+.next-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.next-desc{font-size:14.5px;color:var(--ink2);line-height:1.65;}
+.references{margin:44px 0 0;padding-top:28px;border-top:2px solid var(--border);}
+.ref-section-title{font-family:var(--mono);font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.ref-section-title::after{content:'';flex:1;height:1px;background:var(--red-mid);}
+.ref-list{list-style:none;counter-reset:ref-counter;}
+.ref-list li{counter-increment:ref-counter;display:flex;gap:12px;margin-bottom:12px;font-size:13px;color:var(--ink2);line-height:1.65;}
+.ref-list li::before{content:counter(ref-counter);font-family:var(--mono);font-size:10px;color:var(--red);padding-top:1px;flex-shrink:0;min-width:14px;}
+.footer{padding:24px 52px;border-top:1px solid var(--border);background:var(--dark);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-brand{font-family:var(--serif);font-size:18px;font-weight:700;color:#E8DDD0;}
+.footer-brand a{color:#E8DDD0;border-bottom:none;}
+.footer-brand a:hover{color:var(--red);}
+.footer-brand span{color:var(--red);}
+.footer-info{font-family:var(--mono);font-size:8.5px;color:#7A6A5A;letter-spacing:1px;text-align:right;line-height:1.9;}
+
+/* POLISH ADDITIONS */
+.article-body .scene{margin:8px 0 30px;background:var(--dark);padding:28px 30px;border-left:4px solid var(--red);}
+.scene-label{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:14px;}
+.article-body .scene p{font-family:var(--serif);font-size:19px;font-style:italic;font-weight:600;color:#F0E8DC;line-height:1.5;margin-bottom:.8em;}
+.article-body .scene p.scene-end{font-family:var(--body);font-style:normal;font-weight:400;font-size:16px;color:#C8B89A;margin-bottom:0;margin-top:1.1em;padding-top:1em;border-top:1px solid #3A2518;}
+.tldr{margin:28px 0;border:1px solid var(--border);border-top:3px solid var(--gold);background:#fff;padding:18px 22px;}
+.tldr-label{font-family:var(--mono);font-size:9px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.tldr-row{display:grid;grid-template-columns:116px 1fr;gap:14px;padding:9px 0;border-bottom:.5px solid var(--border);font-size:15px;color:var(--ink2);line-height:1.6;}
+.tldr-row:last-child{border-bottom:none;}
+.tldr-k{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--red);text-transform:uppercase;padding-top:3px;}
+.audit{margin:30px 0;border:2px solid var(--red);background:#fff;}
+.audit-head{background:var(--red);color:#fff;padding:11px 22px;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+.audit-save{background:#fff;color:var(--red);padding:2px 9px;font-size:9px;letter-spacing:1.5px;}
+.audit-body{padding:6px 22px 12px;}
+.audit-step{display:flex;gap:16px;padding:14px 0;border-bottom:.5px solid var(--border);}
+.audit-step:last-child{border-bottom:none;}
+.audit-n{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--red);line-height:1;min-width:22px;}
+.audit-text{font-size:15px;color:var(--ink2);line-height:1.65;flex:1;}
+.audit-text strong{font-family:var(--serif);font-size:16.5px;color:var(--ink);display:block;margin-bottom:3px;}
+.audit-grid{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin-top:10px;font-size:14px;}
+.audit-grid span:nth-child(odd){font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--red);text-transform:uppercase;padding-top:3px;}
+@media(max-width:620px){.tldr-row{grid-template-columns:1fr;gap:2px;}.audit-grid{grid-template-columns:1fr;gap:2px 0;}.audit-grid span:nth-child(even){margin-bottom:8px;}.article-body .scene{padding:22px 20px;}}
+@media(max-width:620px){
+  .masthead,.article-header,.article-body{padding-left:22px;padding-right:22px;}
+  .footer{padding:20px 22px;}
+  .bench-body{grid-template-columns:1fr;}
+  .bench-divider{display:none;}
+  .bench-half:first-child{border-bottom:1px solid var(--border);}
+}
+
+/* DEEP DIVE ADDITIONS */
+.jump{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 52px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);background:#fff;position:sticky;top:0;z-index:5;}
+.jump a{border-bottom:none;color:var(--red);}
+.upd{margin:28px 0;border:1px solid #D4B87A;border-left:4px solid var(--gold);background:var(--gold-pale);padding:20px 22px;}
+.upd-label{font-family:var(--mono);font-size:9px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.article-body .upd p{font-size:15.5px;color:var(--ink2);}
+.lb{background:#fff;border:1px solid var(--border);padding:14px 16px;margin-top:6px;}
+.lb-head{font-family:var(--mono);font-size:8.5px;letter-spacing:1.2px;color:var(--ink3);text-transform:uppercase;margin-bottom:10px;}
+.lb-row{display:grid;grid-template-columns:190px 1fr 52px;gap:10px;align-items:center;padding:4px 0;font-size:12.5px;color:var(--ink2);}
+.lb-name b{color:var(--ink);font-weight:600;}
+.lb-track{position:relative;height:14px;background:#F1ECE5;border-radius:3px;}
+.lb-track::after{content:'';position:absolute;left:72.4%;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.55;}
+.lb-bar{height:100%;border-radius:3px;}
+.lb-bar.hi{background:linear-gradient(90deg,#E8962E,#B83200);}
+.lb-bar.lo{background:#B9B0A4;}
+.lb-val{font-family:var(--mono);font-size:11px;color:var(--ink);text-align:right;}
+.lb-note{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.55;font-style:italic;}
+.tool{margin:26px 0;border:2px solid var(--ink);background:#fff;}
+.tool-head{background:var(--ink);color:#F0E8DC;padding:10px 18px;font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.tool-tag{color:#C8B89A;font-size:8.5px;letter-spacing:1px;}
+.tool-body{padding:16px 18px;}
+.tool-help{font-size:14px!important;color:var(--ink2)!important;line-height:1.6!important;}
+.ws-cols,.ws-row{display:grid;grid-template-columns:1.5fr 2.4fr 44px 78px;gap:10px;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);}
+.ws-cols{font-family:var(--mono);font-size:8.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);}
+.ws-sel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.ws-cols .ws-sel span{font-size:7.5px;text-align:center;line-height:1.3;}
+.ws-name{font-family:var(--body);font-size:14px;padding:7px 9px;border:1px solid var(--border);border-radius:4px;width:100%;background:var(--bg);}
+.ws-sel select{font-family:var(--mono);font-size:13px;padding:6px 2px;border:1px solid var(--border);border-radius:4px;background:var(--bg);width:100%;}
+.ws-total{font-family:var(--serif);font-size:22px;font-weight:700;text-align:center;color:var(--ink);}
+.ws-flag{font-family:var(--mono);font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:center;}
+.ws-row.ok .ws-flag{color:#1F7A4D;font-weight:700;}
+.ws-row.top{background:var(--red-pale);}
+.ws-result{margin-top:12px;padding:12px 14px;background:var(--red-pale);border-left:3px solid var(--red);font-size:15px;color:var(--ink);line-height:1.6;}
+.tool-btn{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--red);color:#fff;border:none;padding:9px 16px;border-radius:3px;cursor:pointer;}
+.fr-in{display:flex;gap:16px;flex-wrap:wrap;}
+.fr-in label{font-family:var(--mono);font-size:10px;letter-spacing:.5px;color:var(--ink2);display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px;}
+.fr-in input{font-family:var(--serif);font-size:20px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:var(--bg);}
+.chk-box{border:1px solid var(--border);background:#fff;padding:8px 18px;margin:18px 0;}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:.5px solid var(--border);font-size:15px;color:var(--ink2);line-height:1.6;cursor:pointer;}
+.chk:last-child{border-bottom:none;}
+.chk input{margin-top:6px;accent-color:var(--red);width:16px;height:16px;flex-shrink:0;}
+.chk b{color:var(--ink);}
+.vq{margin:18px 0 18px 22px;font-size:16px;color:var(--ink2);line-height:1.7;}
+.vq li{margin-bottom:8px;padding-left:4px;}
+.mx{border:1px solid var(--border);background:#fff;margin:18px 0;}
+.mx-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 18px;border-bottom:.5px solid var(--border);font-size:15px;color:var(--ink2);line-height:1.6;}
+.mx-row:last-child{border-bottom:none;}
+.mx-k{font-family:var(--serif);font-weight:700;color:var(--ink);}
+.qa{margin:0 0 14px;padding:14px 18px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--red);}
+.q{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.a{font-size:15px;color:var(--ink2);line-height:1.65;}
+@media(max-width:620px){.jump{padding:12px 22px;}.lb-row{grid-template-columns:1fr 50px;}.lb-name{grid-column:1/-1;}.ws-cols{display:none;}.ws-row{grid-template-columns:1fr 1fr;}.ws-name{grid-column:1/-1;}.ws-sel{grid-column:1/-1;}.mx-row{grid-template-columns:1fr;gap:4px;}}
+
+.threshold-box::before{content:''!important}
+.arrows{list-style:none;margin:14px 0 18px;padding:0}.arrows li{padding:6px 0 6px 24px;position:relative;font-size:16.5px;color:var(--ink2);line-height:1.65}.arrows li::before{content:'→';position:absolute;left:0;color:var(--red);font-weight:700}
+.formula{font-family:var(--mono);background:var(--gold-pale);border-left:4px solid var(--gold);padding:16px 20px;margin:20px 0;font-size:15px;color:var(--ink)}
+.cheat{margin:30px 0;border:2px solid var(--red);background:#fff}.cheat-head{background:var(--red);color:#fff;padding:11px 22px;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase}.cheat ol{margin:0;padding:14px 22px 14px 44px;font-size:16px;color:var(--ink2);line-height:1.65}.cheat li{padding:6px 0}
+.qa details{margin-top:8px}.qa summary{cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}
+.cover{margin:0 0 26px}.cover img{width:100%;height:auto;display:block;border:1px solid var(--border)}
+.qbig{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--red);line-height:1.3}
+a.tool-btn{display:inline-block;text-decoration:none;border-bottom:none}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top-strip">
+  <span><a href="https://the-ai-edge.netlify.app/">← Back to The AI Edge</a></span>
+  <span>Monthly · AI Technology · Est. 2026</span>
+  <span>Issue No. 06</span>
+</div>
+
+<div class="masthead">
+  <div class="masthead-rule"></div>
+  <div class="masthead-name"><a href="https://the-ai-edge.netlify.app/">The <span>AI</span> Edge</a></div>
+  <div class="masthead-tagline">Where AI Strategy Meets the Future</div>
+  <div class="masthead-meta">
+    <span>Issue No. 06</span><span class="dot">◆</span>
+    <span>December 2026</span><span class="dot">◆</span>
+    <span>AI Technology</span><span class="dot">◆</span>
+    <span>Monthly</span>
+  </div>
+</div>
+
+<div class="article-header">
+  <div class="article-label">Feature Article — Issue 06</div>
+  <h1 class="article-title">
+    <a href="the_ai_edge_issue06.html">Your Next Laptop Is Competing With a Data Centre</a>
+  </h1>
+  <div class="article-sub-title">What the AI boom is doing to the price of your devices, explained in plain English, with a five-minute test you can use today.</div>
+  <p class="article-subtitle">This issue is built to teach. You will leave with a plain-English picture of why devices cost more, one line of arithmetic, and a test for deciding what runs where.</p>
+  <div class="article-byline">
+    <span>The AI Edge Editorial</span><span class="byline-dot">·</span>
+    <span>December 2026</span><span class="byline-dot">·</span>
+    <span class="read-time">⏱ 10 min read</span><span class="byline-dot">·</span>
+    <span>~2,200 words + tools</span>
+  </div>
+</div>
+
+<div class="jump"><span>Jump to</span><a href="#learn">What you will learn</a><a href="#fit">Will it fit?</a><a href="#test">Placement test</a><a href="#quick">Quick check</a><a href="#cheat">Cheat sheet</a></div>
+
+<div class="article-body">
+<figure class="cover"><img src="cover.png" alt="Two hands stopping an inch from the last memory module on a nearly empty shelf, one in a suit sleeve, one in a hoodie sleeve." onerror="this.parentNode.style.display='none'"></figure>
+<p>Hello,</p>
+<p>Welcome to Issue #06 of The AI Edge. This one is built to teach, so grab a pen.</p>
+<div class="tldr" id="learn"><div class="tldr-label">What you will learn in eight minutes</div><ul class="arrows"><li>Why devices are getting more expensive just as they get smarter, in plain English.</li><li>How to tell whether an AI model will fit on a device, with one line of arithmetic.</li><li>A five-minute test for deciding what should run on the device, in the cloud, or both.</li></ul></div>
+<div class="scene"><div class="scene-label">◆ Picture two buyers</div><p>One is an IT lead about to approve 200 laptops. The quote is higher than last year's. The spec sheet says 16GB or 32GB, and nobody can tell her which AI features her team will actually use.</p><p>The other is a student shopping for a first laptop under $500. The models she could afford last year are harder to find.</p><p>Both are made up. Neither situation is.</p><p class="scene-end">They share one problem. Your next device is competing with a data centre for memory.</p></div>
+<div class="threshold-box"><div class="threshold-label">◆ Two true things at once</div><p>First, AI is moving onto devices, and fast. Counterpoint's June forecast has GenAI-capable smartphones at 36% of shipments in 2025, 45% in 2026, and 52% in 2027.<sup><a href="#ref1">[1]</a></sup></p><p>Second, the same AI boom is pulling memory chips toward data centres, and devices are paying for it. In February, Gartner projected PC shipments falling more than 10% in 2026 and smartphones about 8%, because of the AI-driven memory shortage.<sup><a href="#ref3">[3]</a></sup></p><p>So the edge is real. It is also not free.</p></div>
+<div class="sh-tagged"><span class="sh-num">01 —</span><h2 class="sh-title">In Plain English: Why Does AI Eat So Much Memory?</h2></div>
+<p>Your device has two kinds of space. Storage holds things for the long term. Memory, often called RAM, is the working space where a program keeps what it is using right now.</p>
+<p>An analogy: storage is the pantry, and memory is the kitchen counter. Cooking happens on the counter.</p>
+<p>An AI model is like a huge recipe book that must be laid open on the counter before the cook can use it. A bigger model needs a bigger counter.</p>
+<p>A data centre serving millions of people lays out enormous books, all day, in huge numbers. A phone or laptop lays out a smaller book for one person. Both are buying counter space from the same factories.</p>
+<p>That is the whole mechanism: the same chips, two kinds of buyer. When the biggest buyers want a lot, the rest of us pay more.</p>
+<div class="sh-tagged"><span class="sh-num">02 —</span><h2 class="sh-title">Why AI Wants to Live on Your Device</h2></div>
+<p>Three practical reasons keep coming up.</p>
+<p>Speed. A model on your device has no network round trip, so answers can feel instant.</p>
+<p>Privacy. Your data can stay on the device instead of travelling to a server.</p>
+<p>Resilience. It keeps working when the connection is slow or gone.</p>
+<p>It is also now technically possible. Apple's 2025 technical report<sup><a href="#ref2">[2]</a></sup> describes an on-device model of about 3 billion parameters, compressed so each weight takes 2 bits, with a framework that lets developers use it directly. Small models plus clever compression are what make this work on a phone.</p>
+<div class="sh-tagged"><span class="sh-num">03 —</span><h2 class="sh-title">The Squeeze, in Numbers</h2></div>
+<p>Memory makers are shifting production toward the chips AI data centres need. Here is what the main trackers report, with dates, because forecasts move.</p>
+<ul class="arrows"><li>Memory prices: Gartner said in February that some types of memory had doubled or quadrupled in price over the previous year, and that DRAM and NAND for PCs and phones could rise a further 130% by the end of 2026.<sup><a href="#ref3">[3]</a></sup></li><li>Cost share: HP reported that memory now makes up about 35% of the cost of building a PC, up from roughly 15 to 18% a quarter earlier.<sup><a href="#ref3">[3]</a></sup></li><li>PCs: IDC forecasts global PC shipments down 11.3% in 2026 and expects elevated PC prices<sup><a href="#ref5">[5]</a></sup> through the end of 2027.<sup><a href="#ref6">[6]</a></sup></li><li>Phones: Counterpoint reported global smartphone shipments down 20% year on year in Q3<sup><a href="#ref7">[7]</a></sup>, and a forecast reported on 27 November sees another 6% fall in 2027.<sup><a href="#ref4">[4]</a></sup></li></ul>
+<p>One Gartner analyst called the situation fairly unique. Memory shortages usually come from production problems. This one comes from demand, as the biggest cloud and AI buyers soak up supply. He warned it could last through the end of 2027.<sup><a href="#ref6">[6]</a></sup></p>
+<div class="sh-tagged"><span class="sh-num">04 —</span><h2 class="sh-title">Who Feels It First</h2></div>
+<p>The cheapest devices.</p>
+<p>Gartner's view is that vendors will struggle to build entry-level PCs below about $500, because memory is a bigger share of a cheap machine's cost and price-sensitive buyers will not simply pay more. Entry-level phones face similar pressure, and low-cost phone makers are expected to be hit hardest.</p>
+<p>In the analyst's words, you are losing choice in the marketplace.</p>
+<p>People adapt, though. Gartner expects devices to be kept longer, about 15% longer in businesses and 20% longer for consumers. Scarcity pushes people toward making things last, and that is not all bad.</p>
+<div id="fit"></div><div class="sh-tagged"><span class="sh-num">05 —</span><h2 class="sh-title">The Quiet Hero: Smaller Models</h2></div>
+<p>Here is where the story turns hopeful.</p>
+<p>The memory a model needs for its weights is one line of arithmetic:</p>
+<div class="formula">parameters × bits per weight ÷ 8 = gigabytes</div>
+<p>A 7-billion-parameter model at 16-bit: 7 × 16 ÷ 8 = 14GB.<br>The same model at 4-bit: 7 × 4 ÷ 8 = 3.5GB.</p>
+<p>Try it yourself: a 3-billion-parameter model at 2 bits per weight. (The answer is in the Quick Check below.)</p>
+<p>This counts weights only. Real use needs extra room for the operating system, other apps, and the model's working memory, so leave a margin.</p>
+<p>When memory is scarce, ingenuity gets valuable. In our view, the winners of this squeeze will not be the teams that buy the most memory. They will be the teams that right-size their models and place each task on purpose. If that sounds familiar, it is the idea behind <a href="https://the-ai-edge.netlify.app/the_ai_edge_issue02">Issue #02</a>: small models are lethal when they fit the job.</p>
+<div class="tool"><div class="tool-head"><span>Will it fit? Memory calculator</span><span class="tool-tag">Weights plus an overhead you set</span></div>
+<div class="tool-body" oninput="mc()"><div class="fr-in"><label>Model size (billions of parameters)<input id="mc-p" type="number" min="0.1" step="0.1" value="7"></label><label>Bits per weight<select id="mc-b"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><label>Overhead for cache and runtime (%)<input id="mc-o" type="number" min="0" value="25"></label></div><div class="ws-result" id="mc-out"></div><p class="tool-help">The overhead is our placeholder, not a measured value. Real use depends on context length, runtime, and what else is running.</p></div></div>
+<div id="test"></div><div class="sh-tagged"><span class="sh-num">06 —</span><h2 class="sh-title">The Five-Minute Placement Test</h2></div>
+<p>Take any AI task and score it from 1 to 3 on five questions:</p>
+<ol class="vq"><li>Does it need an instant response?</li><li>Does it handle sensitive data?</li><li>Must it work offline?</li><li>Does it run a lot, all day long?</li><li>Is a small model good enough?</li></ol>
+<p>Our rule of thumb: if a small model is not good enough (a 1 on question 5), run it in the cloud. Otherwise, a total of 12 or more points to the device, 9 to 11 points to a hybrid of both, and 8 or fewer points to the cloud. This is a starting point for a conversation, not a standard.</p>
+<p>Worked examples:</p>
+<ul class="arrows"><li>Voice dictation: 3 + 2 + 3 + 3 + 3 = 14. Device.</li><li>Meeting summaries: 1 + 3 + 1 + 2 + 3 = 10. Hybrid.</li><li>Deep research across long reports: a small model is not enough. Cloud.</li></ul>
+<p>Now score three of your own. It takes five minutes, and it will tell you more than any spec sheet.</p>
+<div class="tool"><div class="tool-head"><span>Edge-or-cloud placement worksheet</span><span class="tool-tag">Runs in your browser</span></div>
+<div class="tool-body" onchange="pw()" oninput="pw()"><div class="ws-cols"><span>Workload</span><div class="ws-sel"><span>Needs instant response</span><span>Sensitive data</span><span>Must work offline</span><span>High call volume</span><span>Small model is enough</span></div><span>Total</span><span>Suggests</span></div><div class="ws-row"><input class="ws-name" type="text" placeholder="AI workload 1, e.g. meeting summaries"><div class="ws-sel"><select aria-label="Needs instant response"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Sensitive data"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Must work offline"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="High call volume"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Small model is enough"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="ws-total">10</div><div class="ws-flag">Hybrid</div></div><div class="ws-row"><input class="ws-name" type="text" placeholder="AI workload 2, e.g. meeting summaries"><div class="ws-sel"><select aria-label="Needs instant response"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Sensitive data"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Must work offline"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="High call volume"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Small model is enough"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="ws-total">10</div><div class="ws-flag">Hybrid</div></div><div class="ws-row"><input class="ws-name" type="text" placeholder="AI workload 3, e.g. meeting summaries"><div class="ws-sel"><select aria-label="Needs instant response"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Sensitive data"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Must work offline"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="High call volume"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Small model is enough"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="ws-total">10</div><div class="ws-flag">Hybrid</div></div><div class="ws-row"><input class="ws-name" type="text" placeholder="AI workload 4, e.g. meeting summaries"><div class="ws-sel"><select aria-label="Needs instant response"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Sensitive data"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Must work offline"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="High call volume"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Small model is enough"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="ws-total">10</div><div class="ws-flag">Hybrid</div></div><div class="ws-row"><input class="ws-name" type="text" placeholder="AI workload 5, e.g. meeting summaries"><div class="ws-sel"><select aria-label="Needs instant response"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Sensitive data"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Must work offline"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="High call volume"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><select aria-label="Small model is enough"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div><div class="ws-total">10</div><div class="ws-flag">Hybrid</div></div><div class="ws-result" id="pw-out"></div><button class="tool-btn" onclick="navigator.clipboard.writeText(window._pwText||'')">Copy my results</button></div></div>
+<div id="quick"></div><div class="sh-tagged"><span class="sh-num">07 —</span><h2 class="sh-title">Quick Check</h2></div>
+<p>Test yourself. Tap a question to see the answer.</p>
+<div class="qa"><div class="q">Why are entry-level devices hit first?</div><details><summary>Show answer</summary><div class="a">Memory is a bigger share of a cheap device's cost, and price-sensitive buyers will not simply pay more. Vendors struggle to build them at a price people accept.</div></details></div>
+<div class="qa"><div class="q">How much memory do a 3-billion-parameter model's weights need at 2 bits per weight?</div><details><summary>Show answer</summary><div class="a">3 × 2 ÷ 8 = 0.75GB for weights alone, before any margin.</div></details></div>
+<div class="qa"><div class="q">Which three kinds of task most clearly belong on the device?</div><details><summary>Show answer</summary><div class="a">Tasks that need an instant response, handle sensitive data, or must work offline.</div></details></div>
+<div class="sh-tagged"><span class="sh-num">08 —</span><h2 class="sh-title">Buy Now, or Wait?</h2></div>
+<p>Even the experts do not agree, so here are both views.</p>
+<p>One report on the shortage advised that anyone planning a refresh should buy sooner, because prices are expected to keep rising and stay elevated until at least the end of next year. Gartner, meanwhile, expects many buyers to hold off and keep devices longer.</p>
+<p>Our view is to decide by role, not by fleet:</p>
+<ul class="arrows"><li>Spend memory where a local AI task needs it. Microsoft sets a 16GB floor for Copilot+ PCs, and Gartner recommends at least 32GB for new enterprise PCs.<sup><a href="#ref8">[8]</a></sup></li><li>Extend the life of devices whose users do not run local AI.</li><li>Ask every vendor for the memory spec and the model size behind each AI feature, and whether it runs locally or in the cloud.</li><li>Keep a cloud route for tasks a small model handles poorly.</li><li>Do not pay a premium for AI features nobody will use. Counterpoint notes that GenAI phones have yet to give consumers a compelling reason to upgrade.</li></ul>
+<div class="sh-tagged"><span class="sh-num">09 —</span><h2 class="sh-title">Where It Breaks</h2></div>
+<p>Four honest limits.</p>
+<p>Smaller models trade capability for footprint. Keep a cloud route for hard tasks.</p>
+<p>Forecasts move. Several figures here are projections that analysts have already revised in 2026, and trackers define an "AI PC" differently, which is why shares vary by source. Check the date before you quote a number.</p>
+<p>On-device is not automatically private. You still need device management, access control, and a privacy review.</p>
+<p>The killer app is still missing. Analysts note that buyers still weigh price, battery life, and performance above AI features.</p>
+<div id="cheat"></div><div class="sh-tagged"><span class="sh-num">10 —</span><h2 class="sh-title">Your Cheat Sheet</h2></div>
+<div class="cheat"><div class="cheat-head">Your cheat sheet · screenshot this</div><ol><li>Memory is shared. AI data centres and devices draw on the same supply.</li><li>Weights need parameters × bits ÷ 8 gigabytes, plus a margin.</li><li>Device: instant, sensitive, or offline tasks. Cloud: tasks that need a big model. Hybrid: the rest.</li><li>Entry-level devices feel it first.</li><li>Decide by role, not by fleet, and ask vendors for the memory spec and model size.</li></ol></div>
+<div class="sh-tagged"><span class="sh-num">11 —</span><h2 class="sh-title">What This Means for You</h2></div>
+<div class="mx"><div class="mx-row"><div class="mx-k">If you buy or manage IT</div><div>run the placement test before the next order, and put memory where local AI work actually happens.</div></div><div class="mx-row"><div class="mx-k">If you build products</div><div>design for the constraint. A model that fits on a mid-range device reaches more people than one that needs a flagship.</div></div><div class="mx-row"><div class="mx-k">If you are buying for yourself or your family</div><div>AI features should not decide the purchase. Price, battery, and performance still should, and a well-kept device will serve you for years.</div></div></div>
+<div class="sh-tagged"><span class="sh-num">12 —</span><h2 class="sh-title">The Bigger Picture</h2></div>
+<p>It is tempting to read a shortage as bad news. It is also a design brief.</p>
+<p>Every time hardware gets scarce, the people who learn to do more with less end up setting the standard. The next chapter of edge AI will be written less by whoever has the most memory and more by whoever uses it best.</p>
+<p>One question to take with you:</p>
+<p class="qbig">Which of your AI tasks really has to live on the device?</p>
+<p>If this taught you something, send it to the person who signs off on your next device order.</p>
+<p><a class="tool-btn" href="https://the-ai-edge.netlify.app/">Subscribe to The AI Edge</a></p><p>Until next month,<br>The AI Edge</p>
+<div class="references" id="references"><div class="ref-section-title">References &amp; Sources</div><ol class="ref-list"><li id="ref1">Counterpoint Research, GenAI smartphone share forecast (22 June 2026). <a class="ref-link" href="https://counterpointresearch.com/en/insights/genai-smartphone-share-to-rise-to-45-percent-of-global-shipments-in-2026">counterpointresearch.com ↗</a></li><li id="ref2">Apple, Apple Intelligence Foundation Language Models Tech Report 2025. <a class="ref-link" href="https://arxiv.org/pdf/2507.13575v2">arxiv.org ↗</a></li><li id="ref3">The Register, "Say goodbye to budget PCs and smartphones" (26 February 2026), reporting Gartner's forecasts and HP's memory cost share. <a class="ref-link" href="https://www.theregister.com/on-prem/2026/02/26/memory-price-hikes-will-kill-off-budget-pcs-and-smartphones/4801405">theregister.com ↗</a></li><li id="ref4">The Register, Counterpoint smartphone forecast (27 November 2026). <a class="ref-link" href="https://www.theregister.com/personal-tech/2026/11/27/smartphone-shipments-face-another-bleak-year-before-modest-2028-comeback/5312580">theregister.com ↗</a></li><li id="ref5">Windows Central, IDC forecast of an 11.3% fall in 2026 PC shipments. <a class="ref-link" href="https://www.windowscentral.com/hardware/laptops/pc-shipments-plunged-in-the-first-half-of-2026-and-idc-predicts-the-worst-is-yet-to-come">windowscentral.com ↗</a></li><li id="ref6">Computerworld, "PC prices to remain elevated until end of 2027" (IDC analysis). <a class="ref-link" href="https://computerworld.com/article/4233827/pc-prices-to-remain-elevated-until-end-of-2027.html">computerworld.com ↗</a></li><li id="ref7">ITPro, Counterpoint on Q3 smartphone shipments. <a class="ref-link" href="https://www.itpro.com/infrastructure/gartner-pc-shipments-collapse-by-nearly-a-quarter">itpro.com ↗</a></li><li id="ref8">Computerworld, "Enterprise PC upgrades in 2026: higher prices, worse configurations." <a class="ref-link" href="https://computerworld.com/article/4121661/enterprise-pc-upgrades-in-2026-higher-prices-worse-configurations.html">computerworld.com ↗</a></li></ol></div></div>
+
+<div class="footer">
+  <div class="footer-brand"><a href="https://the-ai-edge.netlify.app/">The <span>AI</span> Edge</a></div>
+  <div class="footer-info">Issue #06 · December 2026<br>Monthly · LinkedIn Newsletter<br>Independent · No Sponsored Content</div>
+</div>
+
+</div>
+<script>
+function mc(){var p=+document.getElementById('mc-p').value,b=+document.getElementById('mc-b').value,o=+document.getElementById('mc-o').value,out=document.getElementById('mc-out');
+if(!(p>0)){out.textContent='Enter a model size.';return;}
+var w=p*b/8,t=w*(1+o/100),l=[8,16,32].map(function(r){return r+' GB device: '+Math.round(t/r*100)+'% of memory'});
+out.innerHTML='Weights: <b>'+w.toFixed(1)+' GB</b>. With '+o+'% overhead: <b>'+t.toFixed(1)+' GB</b>.<br>'+l.join(' · ')+'<br><i>Leave room for the operating system and other apps.</i>';}
+function pw(){var rows=document.querySelectorAll('.ws-row'),out=[];
+rows.forEach(function(r,i){var nm=r.querySelector('.ws-name').value||('Workload '+(i+1));var v=[].map.call(r.querySelectorAll('select'),function(x){return +x.value});var t=v.reduce(function(a,b){return a+b},0);var d=v[4]===1?'Cloud':(t>=12?'Device':(t>=9?'Hybrid':'Cloud'));r.querySelector('.ws-total').textContent=t;r.querySelector('.ws-flag').textContent=d;r.classList.toggle('ok',d==='Device');out.push(nm+': '+t+' → '+d);});
+document.getElementById('pw-out').textContent='Rule of thumb: a workload that needs a bigger model than a small one can handle goes to the cloud. A high score otherwise points to the device, a middle score to hybrid.';window._pwText=out.join('\n');}
+mc();pw();
+</script>
+</body>
+</html>
